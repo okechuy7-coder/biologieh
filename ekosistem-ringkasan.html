@@ -1,0 +1,994 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <!-- PWA -->
+<link rel="manifest" href="manifest.json">
+<link rel="apple-touch-icon" href="icon-192.png">
+<meta name="theme-color" content="#26215C">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+
+<script>
+  if ('serviceWorker' in navigator) {
+    navigator.serviceWorker.register('/service-worker.js');
+  }
+
+</script>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Ringkasan Ekosistem — Biologi</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;900&family=Source+Sans+3:wght@300;400;600;700&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --forest: #1a3a2a;
+    --leaf: #2d6a4f;
+    --moss: #40916c;
+    --mint: #74c69d;
+    --pale: #d8f3dc;
+    --cream: #f8f4e8;
+    --gold: #e9c46a;
+    --amber: #f4a261;
+    --coral: #e76f51;
+    --sky: #4cc9f0;
+    --ink: #0d1b16;
+    --text: #1e3a2f;
+    --muted: #557060;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    font-family: 'Source Sans 3', sans-serif;
+    background: var(--cream);
+    color: var(--text);
+    line-height: 1.7;
+  }
+
+  /* HEADER */
+  header {
+    background: var(--forest);
+    color: white;
+    padding: 3rem 2rem 2.5rem;
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+  }
+  header::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(ellipse at 30% 50%, rgba(64,145,108,0.4) 0%, transparent 60%),
+                radial-gradient(ellipse at 70% 30%, rgba(116,198,157,0.2) 0%, transparent 50%);
+  }
+  header .badge {
+    display: inline-block;
+    background: var(--gold);
+    color: var(--forest);
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.72rem;
+    font-weight: 600;
+    letter-spacing: 0.15em;
+    padding: 0.3rem 1rem;
+    border-radius: 2rem;
+    margin-bottom: 1rem;
+    position: relative;
+  }
+  header h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(2rem, 5vw, 3.5rem);
+    font-weight: 900;
+    line-height: 1.1;
+    position: relative;
+    letter-spacing: -0.02em;
+  }
+  header h1 span { color: var(--mint); }
+  header p {
+    margin-top: 0.75rem;
+    color: rgba(255,255,255,0.7);
+    font-size: 1rem;
+    position: relative;
+  }
+
+  /* NAV */
+  nav {
+    background: var(--leaf);
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.25rem;
+    padding: 0.75rem 1.5rem;
+    justify-content: center;
+  }
+  nav a {
+    color: rgba(255,255,255,0.85);
+    text-decoration: none;
+    font-size: 0.8rem;
+    font-weight: 600;
+    padding: 0.3rem 0.75rem;
+    border-radius: 1rem;
+    transition: all 0.2s;
+    letter-spacing: 0.02em;
+  }
+  nav a:hover { background: rgba(255,255,255,0.2); color: white; }
+
+  /* MAIN */
+  main { max-width: 900px; margin: 0 auto; padding: 2rem 1.5rem 4rem; }
+
+  /* SECTION */
+  .section {
+    margin-bottom: 3rem;
+    border-radius: 1rem;
+    overflow: hidden;
+    box-shadow: 0 4px 20px rgba(26,58,42,0.08);
+    border: 1px solid rgba(64,145,108,0.15);
+  }
+
+  .section-header {
+    padding: 1.25rem 1.75rem;
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+  }
+  .section-header .num {
+    font-family: 'Playfair Display', serif;
+    font-size: 2rem;
+    font-weight: 900;
+    color: rgba(255,255,255,0.3);
+    line-height: 1;
+    min-width: 2rem;
+  }
+  .section-header h2 {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.35rem;
+    font-weight: 700;
+    color: white;
+    line-height: 1.2;
+  }
+
+  .s1 .section-header { background: linear-gradient(135deg, #1b4332, #2d6a4f); }
+  .s2 .section-header { background: linear-gradient(135deg, #1d3557, #457b9d); }
+  .s3 .section-header { background: linear-gradient(135deg, #3d2c0a, #c9773c); }
+  .s4 .section-header { background: linear-gradient(135deg, #2d0a3d, #7b3db5); }
+  .s5 .section-header { background: linear-gradient(135deg, #0a2d3d, #1d7090); }
+
+  .section-body { padding: 1.75rem; background: white; }
+
+  /* SUB-SECTION */
+  .sub { margin-bottom: 1.75rem; }
+  .sub:last-child { margin-bottom: 0; }
+  .sub h3 {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.05rem;
+    color: var(--forest);
+    margin-bottom: 0.75rem;
+    padding-bottom: 0.4rem;
+    border-bottom: 2px solid var(--pale);
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+  }
+  .sub h3 .icon { font-size: 1.1rem; }
+
+  /* BULLET LIST */
+  ul.pts {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 0.45rem;
+  }
+  ul.pts li {
+    padding-left: 1.4rem;
+    position: relative;
+    font-size: 0.95rem;
+    color: var(--text);
+  }
+  ul.pts li::before {
+    content: '★';
+    position: absolute;
+    left: 0;
+    color: var(--gold);
+    font-size: 0.65rem;
+    top: 0.38rem;
+  }
+  ul.pts li strong { color: var(--forest); }
+  ul.pts li em { color: var(--moss); font-style: normal; font-weight: 600; }
+
+  /* HIGHLIGHT BOX */
+  .box {
+    border-radius: 0.6rem;
+    padding: 0.9rem 1.1rem;
+    margin: 0.75rem 0;
+    font-size: 0.9rem;
+  }
+  .box-green { background: var(--pale); border-left: 3px solid var(--moss); }
+  .box-gold { background: #fef9ec; border-left: 3px solid var(--gold); }
+  .box-blue { background: #e8f4fd; border-left: 3px solid var(--sky); }
+  .box-coral { background: #fef0ec; border-left: 3px solid var(--coral); }
+  .box-purple { background: #f3eeff; border-left: 3px solid #9b5de5; }
+  .box p { margin: 0; line-height: 1.6; }
+  .box .label {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.68rem;
+    font-weight: 600;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    margin-bottom: 0.35rem;
+    opacity: 0.6;
+  }
+
+  /* TABLE */
+  .tbl-wrap { overflow-x: auto; margin: 0.75rem 0; border-radius: 0.6rem; border: 1px solid var(--pale); }
+  table { width: 100%; border-collapse: collapse; font-size: 0.88rem; }
+  th {
+    background: var(--forest);
+    color: white;
+    padding: 0.6rem 0.9rem;
+    text-align: left;
+    font-weight: 600;
+    font-size: 0.82rem;
+    letter-spacing: 0.03em;
+  }
+  td { padding: 0.55rem 0.9rem; border-bottom: 1px solid var(--pale); vertical-align: top; }
+  tr:last-child td { border-bottom: none; }
+  tr:nth-child(even) td { background: #fafef8; }
+  tr:hover td { background: var(--pale); transition: 0.15s; }
+
+  /* DIAGRAM / CHAIN */
+  .chain {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 0.3rem;
+    padding: 0.85rem 1rem;
+    background: var(--pale);
+    border-radius: 0.6rem;
+    margin: 0.6rem 0;
+    font-size: 0.88rem;
+  }
+  .chain-item {
+    background: var(--moss);
+    color: white;
+    padding: 0.3rem 0.7rem;
+    border-radius: 0.4rem;
+    font-weight: 600;
+    white-space: nowrap;
+  }
+  .chain-item.prod { background: var(--leaf); }
+  .chain-item.cons1 { background: #c77a3c; }
+  .chain-item.cons2 { background: var(--coral); }
+  .chain-item.cons3 { background: #c0392b; }
+  .chain-item.dek { background: #7b6b3d; }
+  .chain-arrow { color: var(--moss); font-weight: 700; font-size: 1.1rem; }
+
+  /* CYCLE DIAGRAM */
+  .cycle {
+    background: #f0faff;
+    border-radius: 0.7rem;
+    padding: 1rem;
+    margin: 0.6rem 0;
+    font-size: 0.87rem;
+  }
+  .cycle-row {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 0.25rem;
+    margin: 0.3rem 0;
+  }
+  .cycle-step {
+    background: #0077b6;
+    color: white;
+    padding: 0.25rem 0.6rem;
+    border-radius: 0.35rem;
+    font-size: 0.82rem;
+    font-weight: 600;
+  }
+  .cycle-arrow { color: #0077b6; font-weight: 700; }
+
+  /* PYRAMID */
+  .pyramid {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.2rem;
+    margin: 0.75rem 0;
+  }
+  .pyramid-level {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: white;
+    font-size: 0.82rem;
+    font-weight: 700;
+    border-radius: 0.3rem;
+    padding: 0.35rem 0.5rem;
+    text-align: center;
+    transition: all 0.2s;
+  }
+  .pyramid-level:hover { filter: brightness(1.15); }
+  .pyr-l4 { width: 100%; background: #2d6a4f; }
+  .pyr-l3 { width: 78%; background: #c77a3c; }
+  .pyr-l2 { width: 56%; background: var(--coral); }
+  .pyr-l1 { width: 35%; background: #c0392b; }
+
+  /* FORMULA */
+  .formula {
+    background: var(--forest);
+    color: var(--mint);
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.95rem;
+    padding: 0.75rem 1.1rem;
+    border-radius: 0.5rem;
+    margin: 0.6rem 0;
+    letter-spacing: 0.03em;
+  }
+  .formula span { color: var(--gold); }
+
+  /* GRID 2 */
+  .grid2 { display: grid; grid-template-columns: 1fr 1fr; gap: 0.75rem; margin: 0.6rem 0; }
+  @media (max-width: 600px) { .grid2 { grid-template-columns: 1fr; } }
+
+  /* TAG */
+  .tag {
+    display: inline-block;
+    background: var(--pale);
+    color: var(--moss);
+    font-size: 0.75rem;
+    font-weight: 700;
+    padding: 0.15rem 0.5rem;
+    border-radius: 0.3rem;
+    margin-right: 0.25rem;
+  }
+
+  /* DIVIDER */
+  .divider {
+    height: 1px;
+    background: linear-gradient(to right, transparent, var(--pale), transparent);
+    margin: 1.25rem 0;
+  }
+
+  /* FOOTER */
+  footer {
+    text-align: center;
+    padding: 2rem;
+    color: var(--muted);
+    font-size: 0.82rem;
+    border-top: 1px solid var(--pale);
+  }
+
+  /* PRINT */
+  @media print {
+    nav, footer { display: none; }
+    .section { box-shadow: none; page-break-inside: avoid; }
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="badge">📚 RINGKASAN UJIAN — BIOLOGI</div>
+  <h1>Ekosistem & <span>Aliran Energi</span></h1>
+  <p>Poin-poin penting yang paling sering keluar di ujian • Mudah dipahami</p>
+</header>
+
+<nav>
+  <a href="#s1">1. Komponen</a>
+  <a href="#s2">2. Interaksi</a>
+  <a href="#s3">3. Aliran Energi</a>
+  <a href="#s4">4. Produktivitas</a>
+  <a href="#s5">5. Daur Biogeokimia</a>
+</nav>
+
+<main>
+
+<!-- ==================== SECTION 1 ==================== -->
+<div class="section s1" id="s1">
+  <div class="section-header">
+    <div class="num">1</div>
+    <h2>Komponen Ekosistem</h2>
+  </div>
+  <div class="section-body">
+
+    <div class="sub">
+      <h3><span class="icon">🌤️</span> Komponen ABIOTIK (Tidak Hidup)</h3>
+      <ul class="pts">
+        <li><strong>Abiotik</strong> = semua benda <em>tak hidup</em> yang memengaruhi kehidupan organisme</li>
+        <li><strong>Air</strong> → pelarut universal, media reaksi kimia sel</li>
+        <li><strong>Tanah</strong> → tempat hidup & sumber mineral bagi tumbuhan</li>
+        <li><strong>Udara</strong> → sumber O₂ (respirasi) & CO₂ (fotosintesis)</li>
+        <li><strong>Suhu</strong> → menentukan kecepatan metabolisme organisme</li>
+        <li><strong>Cahaya matahari</strong> → sumber energi utama untuk fotosintesis</li>
+        <li><strong>Kelembaban, pH, salinitas, angin</strong> → faktor abiotik lainnya</li>
+      </ul>
+      <div class="box box-green">
+        <div class="label">⚡ Ingat</div>
+        <p>Abiotik <strong>memengaruhi</strong> biotik — suhu terlalu tinggi = organisme mati; cahaya cukup = tumbuhan tumbuh subur.</p>
+      </div>
+    </div>
+
+    <div class="divider"></div>
+
+    <div class="sub">
+      <h3><span class="icon">🌿</span> Komponen BIOTIK (Makhluk Hidup)</h3>
+      <div class="tbl-wrap">
+        <table>
+          <tr>
+            <th>Komponen</th>
+            <th>Fungsi</th>
+            <th>Contoh</th>
+          </tr>
+          <tr>
+            <td><strong>Produsen</strong></td>
+            <td>Membuat makanan sendiri via fotosintesis (autotrof)</td>
+            <td>Padi, rumput, ganggang, fitoplankton</td>
+          </tr>
+          <tr>
+            <td><strong>Konsumen I</strong></td>
+            <td>Memakan produsen (herbivora)</td>
+            <td>Belalang, sapi, zooplankton, ulat</td>
+          </tr>
+          <tr>
+            <td><strong>Konsumen II</strong></td>
+            <td>Memakan konsumen I (karnivora)</td>
+            <td>Katak, ikan kecil, burung pemakan serangga</td>
+          </tr>
+          <tr>
+            <td><strong>Konsumen III</strong></td>
+            <td>Pemangsa puncak</td>
+            <td>Elang, harimau, hiu</td>
+          </tr>
+          <tr>
+            <td><strong>Dekomposer</strong></td>
+            <td>Mengurai sisa organisme → mineral</td>
+            <td>Bakteri, jamur, cacing tanah</td>
+          </tr>
+        </table>
+      </div>
+      <ul class="pts">
+        <li><strong>Dekomposer</strong> sangat penting → mengembalikan unsur hara ke tanah sehingga dapat digunakan produsen kembali</li>
+        <li><strong>Detritivor</strong> (contoh: cacing, kutu kayu) membantu menguraikan secara fisik sebelum dekomposer kimia bekerja</li>
+      </ul>
+    </div>
+
+  </div>
+</div>
+
+<!-- ==================== SECTION 2 ==================== -->
+<div class="section s2" id="s2">
+  <div class="section-header">
+    <div class="num">2</div>
+    <h2>Interaksi Antar Komponen Ekosistem</h2>
+  </div>
+  <div class="section-body">
+
+    <div class="box box-blue">
+      <div class="label">📌 Kunci</div>
+      <p>Tanda <strong>(+)</strong> = diuntungkan &nbsp;|&nbsp; <strong>(−)</strong> = dirugikan &nbsp;|&nbsp; <strong>(0)</strong> = tidak terpengaruh</p>
+    </div>
+
+    <div class="tbl-wrap">
+      <table>
+        <tr>
+          <th>#</th>
+          <th>Interaksi</th>
+          <th>Pihak A / B</th>
+          <th>Penjelasan Singkat</th>
+          <th>Contoh Nyata</th>
+        </tr>
+        <tr>
+          <td>1</td>
+          <td><strong>Predasi</strong></td>
+          <td>+ / −</td>
+          <td>Pemangsa memakan mangsa. Mangsa mati.</td>
+          <td>Elang memakan tikus di sawah</td>
+        </tr>
+        <tr>
+          <td>2</td>
+          <td><strong>Kompetisi</strong></td>
+          <td>− / −</td>
+          <td>Dua organisme bersaing sumber daya (makanan/tempat)</td>
+          <td>Singa & cheetah berebut rusa di sabana</td>
+        </tr>
+        <tr>
+          <td>3</td>
+          <td><strong>Mutualisme</strong></td>
+          <td>+ / +</td>
+          <td>Keduanya saling menguntungkan</td>
+          <td>Lebah + bunga (lebah dapat nektar, bunga terbantu penyerbukan)</td>
+        </tr>
+        <tr>
+          <td>4</td>
+          <td><strong>Komensalisme</strong></td>
+          <td>+ / 0</td>
+          <td>Satu untung, satu tidak terpengaruh</td>
+          <td>Anggrek menempel di pohon mangga (anggrek dapat cahaya, mangga tidak dirugikan)</td>
+        </tr>
+        <tr>
+          <td>5</td>
+          <td><strong>Parasitisme</strong></td>
+          <td>+ / −</td>
+          <td>Parasit untung, inang dirugikan (tapi tidak langsung mati)</td>
+          <td>Benalu pada pohon; Cacing pita dalam usus manusia</td>
+        </tr>
+        <tr>
+          <td>6</td>
+          <td><strong>Amensalisme</strong></td>
+          <td>0 / −</td>
+          <td>Satu tidak terpengaruh, satu dirugikan</td>
+          <td>Pohon walnut mengeluarkan senyawa yang menghambat tanaman lain di sekitarnya</td>
+        </tr>
+        <tr>
+          <td>7</td>
+          <td><strong>Netralisme</strong></td>
+          <td>0 / 0</td>
+          <td>Keduanya tidak saling memengaruhi</td>
+          <td>Sapi & katak di padang rumput (tidak berinteraksi langsung)</td>
+        </tr>
+        <tr>
+          <td>8</td>
+          <td><strong>Protokooperasi</strong></td>
+          <td>+ / +</td>
+          <td>Saling menguntungkan, tapi <em>tidak wajib</em> (bisa hidup sendiri)</td>
+          <td>Burung jalak memakan kutu di punggung kerbau</td>
+        </tr>
+      </table>
+    </div>
+
+    <div class="grid2">
+      <div class="box box-gold">
+        <div class="label">🔑 Bedakan!</div>
+        <p><strong>Mutualisme vs Protokooperasi:</strong><br>Mutualisme = keduanya <em>wajib</em> bersimbiosis (tidak bisa pisah). Protokooperasi = keduanya untung tapi <em>bisa hidup sendiri</em>.</p>
+      </div>
+      <div class="box box-coral">
+        <div class="label">🔑 Bedakan!</div>
+        <p><strong>Predasi vs Parasitisme:</strong><br>Predasi = mangsa langsung mati. Parasitisme = inang hidup terus (tapi lemah/dirugikan).</p>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+<!-- ==================== SECTION 3 ==================== -->
+<div class="section s3" id="s3">
+  <div class="section-header">
+    <div class="num">3</div>
+    <h2>Aliran Energi</h2>
+  </div>
+  <div class="section-body">
+
+    <!-- RANTAI MAKANAN -->
+    <div class="sub">
+      <h3><span class="icon">🔗</span> Rantai Makanan</h3>
+      <ul class="pts">
+        <li>Aliran energi <em>satu arah & linier</em> dari produsen → konsumen → dekomposer</li>
+        <li>Setiap tingkat disebut <strong>tingkat trofik</strong></li>
+        <li>Energi <strong>berkurang ~90%</strong> di setiap tingkat trofik (hanya 10% yang diteruskan)</li>
+      </ul>
+
+      <p style="margin:0.6rem 0 0.3rem; font-size:0.85rem; font-weight:700; color:var(--muted);">📍 RANTAI DARAT:</p>
+      <div class="chain">
+        <div class="chain-item prod">Padi (Produsen)</div>
+        <div class="chain-arrow">→</div>
+        <div class="chain-item cons1">Belalang (K.I)</div>
+        <div class="chain-arrow">→</div>
+        <div class="chain-item cons2">Katak (K.II)</div>
+        <div class="chain-arrow">→</div>
+        <div class="chain-item cons3">Elang (K.III)</div>
+        <div class="chain-arrow">→</div>
+        <div class="chain-item dek">Dekomposer</div>
+      </div>
+
+      <p style="margin:0.6rem 0 0.3rem; font-size:0.85rem; font-weight:700; color:var(--muted);">🌊 RANTAI AIR (LAUT):</p>
+      <div class="chain">
+        <div class="chain-item prod">Fitoplankton</div>
+        <div class="chain-arrow">→</div>
+        <div class="chain-item cons1">Zooplankton (K.I)</div>
+        <div class="chain-arrow">→</div>
+        <div class="chain-item cons2">Ikan Kecil (K.II)</div>
+        <div class="chain-arrow">→</div>
+        <div class="chain-item cons3">Ikan Besar / Hiu (K.III)</div>
+        <div class="chain-arrow">→</div>
+        <div class="chain-item dek">Bakteri Pengurai</div>
+      </div>
+    </div>
+
+    <div class="divider"></div>
+
+    <!-- JARING-JARING -->
+    <div class="sub">
+      <h3><span class="icon">🕸️</span> Jaring-Jaring Makanan</h3>
+      <ul class="pts">
+        <li>Gabungan dari <em>banyak rantai makanan</em> yang saling berhubungan</li>
+        <li>Menggambarkan hubungan makan-memakan yang <em>lebih realistis</em></li>
+        <li>Satu organisme bisa dimakan oleh beberapa predator berbeda</li>
+        <li>Jika satu organisme punah → mempengaruhi seluruh jaringan (efek domino)</li>
+      </ul>
+      <div class="box box-green">
+        <div class="label">Ilustrasi Jaring Sederhana</div>
+        <div style="font-size:0.83rem; line-height:2;">
+          &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<strong>Elang</strong><br>
+          &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;↗&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;↑<br>
+          <strong>Tikus</strong> ←→ <strong>Katak</strong><br>
+          &nbsp;&nbsp;↑&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;↑<br>
+          <strong>Rumput / Padi</strong> → <strong>Belalang</strong>
+        </div>
+      </div>
+    </div>
+
+    <div class="divider"></div>
+
+    <!-- PIRAMIDA -->
+    <div class="sub">
+      <h3><span class="icon">🔺</span> Piramida Ekologi</h3>
+      <div class="tbl-wrap">
+        <table>
+          <tr>
+            <th>Jenis Piramida</th>
+            <th>Yang Diukur</th>
+            <th>Bentuk Normal</th>
+            <th>Contoh</th>
+            <th>Makna Penting</th>
+          </tr>
+          <tr>
+            <td><strong>Piramida Jumlah</strong></td>
+            <td>Jumlah individu tiap trofik</td>
+            <td>Lebar di bawah (produsen terbanyak) — <em>bisa terbalik!</em></td>
+            <td>1 pohon → 100 ulat → 10 burung → 1 elang</td>
+            <td>Menunjukkan jumlah, tapi bisa menyesatkan (pohon 1 = ribuan serangga)</td>
+          </tr>
+          <tr>
+            <td><strong>Piramida Biomassa</strong></td>
+            <td>Total massa organik (gram/m²)</td>
+            <td>Lebar di bawah — <em>bisa terbalik di ekosistem laut!</em></td>
+            <td>Rumput 1000g → Sapi 100g → Manusia 10g</td>
+            <td>Di laut: fitoplankton cepat berkembang biak → biomassa zooplankton bisa melebihi fitoplankton</td>
+          </tr>
+          <tr>
+            <td><strong>Piramida Energi</strong></td>
+            <td>Jumlah energi (kkal/m²/tahun)</td>
+            <td>Selalu lebar di bawah — <em>TIDAK PERNAH terbalik</em></td>
+            <td>Produsen: 10.000 kkal → K.I: 1.000 kkal → K.II: 100 kkal</td>
+            <td>Paling akurat menggambarkan aliran energi. Energi berkurang 90% tiap trofik</td>
+          </tr>
+        </table>
+      </div>
+
+      <div class="grid2">
+        <div>
+          <p style="text-align:center; font-size:0.82rem; font-weight:700; color:var(--muted); margin-bottom:0.4rem;">Piramida Energi (selalu normal)</p>
+          <div class="pyramid">
+            <div class="pyramid-level pyr-l1" style="">K. III (100 kkal)</div>
+            <div class="pyramid-level pyr-l2">K. II (1.000 kkal)</div>
+            <div class="pyramid-level pyr-l3">K. I (10.000 kkal)</div>
+            <div class="pyramid-level pyr-l4">Produsen (100.000 kkal)</div>
+          </div>
+        </div>
+        <div class="box box-gold" style="margin:0; align-self:center;">
+          <div class="label">⚡ Aturan 10%</div>
+          <p>Dari setiap 100 kkal energi yang masuk ke satu trofik, hanya <strong>10 kkal</strong> yang diteruskan ke trofik berikutnya. Sisanya hilang sebagai <strong>panas (respirasi)</strong>.</p>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+<!-- ==================== SECTION 4 ==================== -->
+<div class="section s4" id="s4">
+  <div class="section-header">
+    <div class="num">4</div>
+    <h2>Produktivitas</h2>
+  </div>
+  <div class="section-body">
+
+    <div class="sub">
+      <h3><span class="icon">🌱</span> Produktivitas Primer</h3>
+      <ul class="pts">
+        <li><strong>Produktivitas Primer</strong> = laju pembentukan bahan organik oleh <em>produsen (tumbuhan/alga)</em></li>
+        <li><strong>GPP (Gross Primary Productivity)</strong> = Total energi yang ditangkap lewat fotosintesis</li>
+        <li><strong>NPP (Net Primary Productivity)</strong> = Energi yang benar-benar tersimpan (setelah dikurangi respirasi produsen)</li>
+      </ul>
+
+      <div class="formula">
+        <span>NPP</span> = GPP − R<sub>autotrof</sub>
+        <br><br>
+        Contoh: GPP = 500 kkal/m²/tahun, Respirasi = 150 kkal<br>
+        → <span>NPP = 500 − 150 = 350 kkal/m²/tahun</span>
+      </div>
+
+      <div class="box box-green">
+        <div class="label">Analogi Mudah</div>
+        <p><strong>GPP</strong> = Total gaji yang diterima.<br>
+        <strong>Respirasi</strong> = Uang yang dipakai untuk "biaya hidup" tumbuhan sendiri.<br>
+        <strong>NPP</strong> = Uang yang tersisa (bisa dipakai konsumen).</p>
+      </div>
+    </div>
+
+    <div class="divider"></div>
+
+    <div class="sub">
+      <h3><span class="icon">🐄</span> Produktivitas Sekunder</h3>
+      <ul class="pts">
+        <li><strong>Produktivitas Sekunder</strong> = laju pembentukan biomassa oleh <em>konsumen (hewan/heterotrof)</em></li>
+        <li>Energi yang disimpan konsumen setelah dikurangi respirasi & energi terbuang (feses)</li>
+        <li>Selalu <em>lebih kecil</em> dari produktivitas primer</li>
+      </ul>
+
+      <div class="formula">
+        <span>Produktivitas Sekunder</span> = Energi yang dikonsumsi − (Respirasi + Feses + Urin)
+        <br><br>
+        Contoh: Sapi memakan rumput 1000 kkal/hari<br>
+        Respirasi = 400, Feses/Urin = 300<br>
+        → <span>Prod. Sekunder = 1000 − (400+300) = 300 kkal</span>
+      </div>
+
+      <div class="tbl-wrap">
+        <table>
+          <tr><th>Jenis</th><th>Pelaku</th><th>Rumus Kunci</th><th>Catatan</th></tr>
+          <tr>
+            <td><strong>GPP</strong></td>
+            <td>Produsen (tumbuhan)</td>
+            <td>Hasil total fotosintesis</td>
+            <td>Termasuk energi untuk respirasi tumbuhan</td>
+          </tr>
+          <tr>
+            <td><strong>NPP</strong></td>
+            <td>Produsen</td>
+            <td>GPP − Respirasi autotrof</td>
+            <td>Energi yang tersedia bagi konsumen</td>
+          </tr>
+          <tr>
+            <td><strong>Prod. Sekunder</strong></td>
+            <td>Konsumen (hewan)</td>
+            <td>Konsumsi − (Respirasi + Feses)</td>
+            <td>Jauh lebih kecil karena aturan 10%</td>
+          </tr>
+        </table>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+<!-- ==================== SECTION 5 ==================== -->
+<div class="section s5" id="s5">
+  <div class="section-header">
+    <div class="num">5</div>
+    <h2>Daur Biogeokimia</h2>
+  </div>
+  <div class="section-body">
+
+    <div class="box box-blue" style="margin-bottom:1rem;">
+      <div class="label">📌 Definisi</div>
+      <p>Daur biogeokimia = perputaran unsur kimia dari lingkungan (abiotik) → makhluk hidup (biotik) → kembali ke lingkungan. Berlangsung terus-menerus & tidak ada yang hilang.</p>
+    </div>
+
+    <!-- DAUR KARBON -->
+    <div class="sub">
+      <h3><span class="icon">🌫️</span> Daur Karbon (C)</h3>
+      <ul class="pts">
+        <li><strong>Fotosintesis</strong>: CO₂ atmosfer → diserap tumbuhan → dibentuk glukosa (C masuk ke biotik)</li>
+        <li><strong>Respirasi</strong>: Makhluk hidup mengeluarkan CO₂ kembali ke udara</li>
+        <li><strong>Dekomposisi</strong>: Pengurai menguraikan sisa organisme → melepas CO₂</li>
+        <li><strong>Pembakaran</strong>: Bahan bakar fosil/kayu dibakar → CO₂ besar-besaran → pemanasan global</li>
+      </ul>
+      <div class="cycle">
+        <div class="label" style="color:#0077b6;">Alur Daur Karbon</div>
+        <div class="cycle-row">
+          <div class="cycle-step">CO₂ Atmosfer</div>
+          <div class="cycle-arrow">→ Fotosintesis →</div>
+          <div class="cycle-step">Glukosa (Tumbuhan)</div>
+          <div class="cycle-arrow">→ Makan →</div>
+          <div class="cycle-step">Hewan / Manusia</div>
+        </div>
+        <div class="cycle-row">
+          <div class="cycle-arrow">↓ Respirasi / Dekomposisi / Pembakaran</div>
+        </div>
+        <div class="cycle-row">
+          <div class="cycle-step">CO₂ kembali ke Atmosfer</div>
+          <div class="cycle-arrow">⟳ (siklus berulang)</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="divider"></div>
+
+    <!-- DAUR NITROGEN -->
+    <div class="sub">
+      <h3><span class="icon">⚗️</span> Daur Nitrogen (N)</h3>
+      <ul class="pts">
+        <li><strong>Fiksasi Nitrogen</strong>: N₂ bebas di udara → diubah jadi NH₃/NO₃⁻ oleh bakteri (<em>Rhizobium</em> di akar kacang-kacangan)</li>
+        <li><strong>Nitrifikasi</strong>: NH₃ → NO₂⁻ → NO₃⁻ (oleh bakteri <em>Nitrosomonas</em> & <em>Nitrobacter</em>)</li>
+        <li><strong>Asimilasi</strong>: Tumbuhan menyerap NO₃⁻ dari tanah → membentuk protein & asam amino</li>
+        <li><strong>Amonifikasi</strong>: Pengurai mengurai protein sisa organisme → NH₃/NH₄⁺</li>
+        <li><strong>Denitrifikasi</strong>: NO₃⁻ → N₂ kembali ke atmosfer (oleh bakteri <em>Pseudomonas</em>)</li>
+      </ul>
+      <div class="cycle">
+        <div class="label" style="color:#0077b6;">Alur Daur Nitrogen</div>
+        <div class="cycle-row">
+          <div class="cycle-step">N₂ Atmosfer</div>
+          <div class="cycle-arrow">→ Fiksasi →</div>
+          <div class="cycle-step">NH₃ / NO₃⁻</div>
+          <div class="cycle-arrow">→ Nitrifikasi →</div>
+          <div class="cycle-step">NO₃⁻ di tanah</div>
+        </div>
+        <div class="cycle-row">
+          <div class="cycle-arrow">↓ Asimilasi</div>
+        </div>
+        <div class="cycle-row">
+          <div class="cycle-step">Protein Tumbuhan / Hewan</div>
+          <div class="cycle-arrow">→ Amonifikasi →</div>
+          <div class="cycle-step">NH₃</div>
+          <div class="cycle-arrow">→ Denitrifikasi →</div>
+          <div class="cycle-step">N₂ kembali ke udara</div>
+        </div>
+      </div>
+      <div class="box box-gold">
+        <div class="label">🔑 Sering Keluar di Ujian</div>
+        <p>Bakteri pengikat N₂ = <strong>Rhizobium</strong> (simbiosis akar legum) & <strong>Azotobacter</strong> (bebas di tanah). Bakteri nitrifikasi = <strong>Nitrosomonas</strong> (NH₃→NO₂) & <strong>Nitrobacter</strong> (NO₂→NO₃).</p>
+      </div>
+    </div>
+
+    <div class="divider"></div>
+
+    <!-- DAUR AIR -->
+    <div class="sub">
+      <h3><span class="icon">💧</span> Daur Air (Hidrologi)</h3>
+      <ul class="pts">
+        <li><strong>Evaporasi</strong>: Air laut/danau → menguap karena panas matahari → uap air</li>
+        <li><strong>Transpirasi</strong>: Tumbuhan melepas uap air lewat stomata daun</li>
+        <li><strong>Kondensasi</strong>: Uap air → mendingin → tetes air → awan</li>
+        <li><strong>Presipitasi</strong>: Air jatuh dari awan → hujan, salju, embun</li>
+        <li><strong>Runoff / Infiltrasi</strong>: Air hujan → mengalir ke sungai/laut, atau meresap ke tanah (air tanah)</li>
+      </ul>
+      <div class="cycle">
+        <div class="label" style="color:#0077b6;">Alur Daur Air</div>
+        <div class="cycle-row">
+          <div class="cycle-step">Air (Laut/Danau/Sungai)</div>
+          <div class="cycle-arrow">→ Evaporasi + Transpirasi →</div>
+          <div class="cycle-step">Uap Air</div>
+        </div>
+        <div class="cycle-row">
+          <div class="cycle-arrow">→ Kondensasi → Awan → Presipitasi (Hujan)</div>
+        </div>
+        <div class="cycle-row">
+          <div class="cycle-step">Air Permukaan (Runoff)</div>
+          <div class="cycle-arrow">+</div>
+          <div class="cycle-step">Air Tanah (Infiltrasi)</div>
+          <div class="cycle-arrow">⟳ kembali ke laut</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="divider"></div>
+
+    <!-- DAUR FOSFOR -->
+    <div class="sub">
+      <h3><span class="icon">🪨</span> Daur Fosfor (P)</h3>
+      <ul class="pts">
+        <li><strong>Pelapukan batuan</strong>: Fosfat (PO₄³⁻) terlepas dari batuan ke tanah & air</li>
+        <li><strong>Penyerapan tumbuhan</strong>: Akar menyerap fosfat → dipakai membentuk ATP, DNA, tulang</li>
+        <li><strong>Dekomposisi</strong>: Sisa organisme diurai → fosfat kembali ke tanah</li>
+        <li><strong>Sedimentasi</strong>: Fosfat terbawa ke laut → mengendap di dasar laut → batuan baru (proses sangat lambat)</li>
+      </ul>
+      <div class="box box-green">
+        <div class="label">📌 Perbedaan Daur Fosfor</div>
+        <p>Daur fosfor <strong>TIDAK melewati atmosfer</strong> (tidak ada fase gas), berbeda dengan daur C, N, S. Siklus ini paling <em>lambat</em> karena proses sedimentasi membutuhkan jutaan tahun.</p>
+      </div>
+    </div>
+
+    <div class="divider"></div>
+
+    <!-- DAUR BELERANG -->
+    <div class="sub">
+      <h3><span class="icon">🔥</span> Daur Belerang / Sulfur (S)</h3>
+      <ul class="pts">
+        <li><strong>Mineralisasi</strong>: Protein (yang mengandung S) → diurai dekomposer → H₂S & SO₄²⁻</li>
+        <li><strong>Oksidasi</strong>: H₂S → SO₄²⁻ (oleh bakteri <em>Thiobacillus</em>) → dapat diserap tumbuhan</li>
+        <li><strong>Asimilasi</strong>: Tumbuhan menyerap SO₄²⁻ → membentuk asam amino sistein & metionin</li>
+        <li><strong>Reduksi</strong>: SO₄²⁻ → H₂S kembali (oleh bakteri anaerob) di lingkungan tanpa oksigen</li>
+        <li><strong>Emisi Gas</strong>: Gunung berapi & pembakaran bahan bakar → SO₂ ke atmosfer → hujan asam (H₂SO₄)</li>
+      </ul>
+      <div class="cycle">
+        <div class="label" style="color:#0077b6;">Alur Daur Sulfur</div>
+        <div class="cycle-row">
+          <div class="cycle-step">SO₂ (Atmosfer)</div>
+          <div class="cycle-arrow">→ Hujan →</div>
+          <div class="cycle-step">SO₄²⁻ (Tanah)</div>
+          <div class="cycle-arrow">→ Oksidasi →</div>
+          <div class="cycle-step">Diserap Tumbuhan</div>
+        </div>
+        <div class="cycle-row">
+          <div class="cycle-arrow">→ Dimakan Hewan → Dekomposisi → H₂S → Oksidasi → SO₄²⁻ ⟳</div>
+        </div>
+      </div>
+      <div class="box box-coral">
+        <div class="label">🌋 Dampak Penting</div>
+        <p>Pembakaran batu bara & minyak bumi melepas SO₂ berlebih → bercampur air di awan → <strong>hujan asam</strong> → merusak ekosistem hutan & danau.</p>
+      </div>
+    </div>
+
+    <div class="divider"></div>
+
+    <!-- TABEL PERBANDINGAN DAUR -->
+    <div class="sub">
+      <h3><span class="icon">📊</span> Perbandingan 5 Daur Biogeokimia</h3>
+      <div class="tbl-wrap">
+        <table>
+          <tr>
+            <th>Daur</th>
+            <th>Fase Gas?</th>
+            <th>Proses Utama</th>
+            <th>Bakteri Kunci</th>
+            <th>Masalah jika Terganggu</th>
+          </tr>
+          <tr>
+            <td><strong>Karbon</strong></td>
+            <td>✅ Ya (CO₂)</td>
+            <td>Fotosintesis, Respirasi, Pembakaran</td>
+            <td>Bakteri pengurai</td>
+            <td>Pemanasan global (CO₂ ↑)</td>
+          </tr>
+          <tr>
+            <td><strong>Nitrogen</strong></td>
+            <td>✅ Ya (N₂)</td>
+            <td>Fiksasi, Nitrifikasi, Denitrifikasi</td>
+            <td>Rhizobium, Nitrosomonas, Nitrobacter, Pseudomonas</td>
+            <td>Tanah miskin nitrogen → panen gagal</td>
+          </tr>
+          <tr>
+            <td><strong>Air</strong></td>
+            <td>✅ Ya (uap air)</td>
+            <td>Evaporasi, Kondensasi, Presipitasi</td>
+            <td>—</td>
+            <td>Kekeringan / banjir</td>
+          </tr>
+          <tr>
+            <td><strong>Fosfor</strong></td>
+            <td>❌ Tidak</td>
+            <td>Pelapukan, Penyerapan, Sedimentasi</td>
+            <td>Bakteri pelarut fosfat</td>
+            <td>Kekurangan fosfat → tumbuhan tak tumbuh</td>
+          </tr>
+          <tr>
+            <td><strong>Belerang</strong></td>
+            <td>✅ Ya (SO₂, H₂S)</td>
+            <td>Oksidasi, Reduksi, Emisi</td>
+            <td>Thiobacillus</td>
+            <td>Hujan asam (SO₂ ↑ dari industri)</td>
+          </tr>
+        </table>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+<!-- TIPS UJIAN -->
+<div class="section" style="border-color:var(--gold);">
+  <div class="section-header" style="background: linear-gradient(135deg, #5c4000, #c9773c);">
+    <div class="num">💡</div>
+    <h2>Tips Paling Penting untuk Ujian</h2>
+  </div>
+  <div class="section-body">
+    <ul class="pts">
+      <li>Piramida energi <strong>tidak pernah terbalik</strong> — selalu produsen terluas di bawah</li>
+      <li>Rumus wajib hafal: <strong>NPP = GPP − Respirasi autotrof</strong></li>
+      <li>Beda simbiosis: <strong>Mutualisme (+/+) wajib hidup bersama</strong> vs <strong>Protokooperasi (+/+) bisa hidup sendiri</strong></li>
+      <li>Daur <strong>fosfor satu-satunya yang tidak melewati atmosfer</strong> (tidak ada fase gas)</li>
+      <li>Bakteri nitrogen paling sering keluar: <strong>Rhizobium</strong> (fiksasi) · <strong>Nitrosomonas</strong> (nitrifikasi 1) · <strong>Nitrobacter</strong> (nitrifikasi 2) · <strong>Pseudomonas</strong> (denitrifikasi)</li>
+      <li>Aturan 10%: energi yang tersimpan di tiap trofik hanya <strong>10%</strong> dari trofik sebelumnya</li>
+      <li>Jaring-jaring makanan = banyak rantai yang <strong>saling berhubungan</strong> → lebih stabil dari rantai tunggal</li>
+      <li>Dekomposer → sangat penting untuk <strong>mendaur ulang nutrisi</strong> agar bisa digunakan produsen lagi</li>
+    </ul>
+  </div>
+</div>
+
+</main>
+
+<footer>
+  Ringkasan Biologi Ekosistem · Dibuat untuk persiapan ujian · Semua materi berdasarkan kurikulum standar
+</footer>
+
+</body>
+</html>

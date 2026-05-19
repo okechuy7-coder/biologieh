@@ -1,0 +1,553 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <!-- PWA -->
+<link rel="manifest" href="manifest.json">
+<link rel="apple-touch-icon" href="icon-192.png">
+<meta name="theme-color" content="#26215C">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+
+<script>
+  if ('serviceWorker' in navigator) {
+    navigator.serviceWorker.register('/service-worker.js');
+  }
+</script>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Ringkasan Biologi Lingkungan</title>
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  body { font-family: 'Segoe UI', Arial, sans-serif; background: #f5f4f0; color: #1a1a18; line-height: 1.75; font-size: 15px; }
+  .page { max-width: 820px; margin: 0 auto; padding: 2rem 1.5rem 4rem; }
+
+  /* HERO */
+  .hero { background: #26215C; color: #fff; border-radius: 16px; padding: 2rem 2rem 1.5rem; margin-bottom: 2rem; }
+  .hero h1 { font-size: 22px; font-weight: 600; margin-bottom: 6px; }
+  .hero p { font-size: 13px; opacity: 0.75; margin-bottom: 1.2rem; }
+  .toc { display: flex; flex-wrap: wrap; gap: 8px; }
+  .toc a { font-size: 12px; padding: 4px 12px; border-radius: 20px; background: rgba(255,255,255,0.15); color: #fff; text-decoration: none; }
+  .toc a:hover { background: rgba(255,255,255,0.3); }
+
+  /* SECTION */
+  .section { margin-bottom: 2.5rem; }
+  .sec-header { display: flex; align-items: center; gap: 12px; margin-bottom: 1.2rem; padding-bottom: 10px; border-bottom: 1.5px solid #e0deda; }
+  .sec-badge { font-size: 11px; font-weight: 600; padding: 3px 12px; border-radius: 20px; white-space: nowrap; }
+  .ba { background: #C0DD97; color: #27500A; }
+  .bb { background: #FAC775; color: #633806; }
+  .bc { background: #B5D4F4; color: #0C447C; }
+  .bd { background: #F5C4B3; color: #99361D; }
+  .be { background: #D3D1C7; color: #444441; }
+  .bf { background: #9FE1CB; color: #085041; }
+  .bg { background: #F4C0D1; color: #72243E; }
+  .sec-title { font-size: 18px; font-weight: 600; }
+
+  /* CARD */
+  .card { background: #fff; border: 1px solid #e5e3de; border-radius: 14px; padding: 1.2rem 1.4rem; margin-bottom: 12px; }
+  .card-title { font-size: 14.5px; font-weight: 600; margin-bottom: 8px; color: #1a1a18; }
+  .num-badge { font-size: 11px; background: #f0ede8; color: #888780; border-radius: 20px; padding: 2px 8px; font-weight: 400; margin-left: 6px; }
+  .card-body { font-size: 14px; color: #444441; }
+  .card-body strong { color: #1a1a18; font-weight: 600; }
+
+  /* SUB */
+  .sub { margin-top: 10px; padding-left: 16px; border-left: 2.5px solid #e5e3de; }
+  .sub-item { margin-bottom: 10px; }
+  .sub-item .lbl { font-weight: 600; color: #1a1a18; display: block; margin-bottom: 2px; }
+
+  /* GRID */
+  .grid2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 10px; margin-top: 10px; }
+  .mini-card { background: #f8f7f3; border-radius: 10px; padding: 10px 14px; }
+  .mini-card .mt { font-weight: 600; font-size: 13.5px; margin-bottom: 5px; color: #1a1a18; }
+  .mini-card .mb { color: #5F5E5A; font-size: 13px; line-height: 1.65; }
+
+  /* TABLE */
+  table.tbl { width: 100%; border-collapse: collapse; margin-top: 10px; font-size: 13px; }
+  table.tbl th { background: #f0ede8; padding: 7px 10px; text-align: left; border: 1px solid #e5e3de; font-weight: 600; color: #1a1a18; }
+  table.tbl td { padding: 7px 10px; border: 1px solid #e5e3de; color: #5F5E5A; vertical-align: top; }
+
+  /* TAGS */
+  .pill-row { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 10px; }
+  .tag { display: inline-block; font-size: 12px; padding: 3px 10px; border-radius: 20px; font-weight: 500; }
+  .tg { background: #EAF3DE; color: #27500A; }
+  .tb { background: #E6F1FB; color: #0C447C; }
+  .to { background: #FAEEDA; color: #633806; }
+
+  /* NOTE BOX */
+  .note { background: #E6F1FB; border-left: 3px solid #378ADD; border-radius: 0 10px 10px 0; padding: 8px 14px; margin-top: 10px; font-size: 13px; color: #185FA5; }
+  .note-warn { background: #FAEEDA; border-left: 3px solid #BA7517; border-radius: 0 10px 10px 0; padding: 8px 14px; margin-top: 10px; font-size: 13px; color: #854F0B; }
+
+  /* STEP */
+  .step-row { display: flex; gap: 10px; align-items: flex-start; margin-bottom: 10px; }
+  .step-num { min-width: 26px; height: 26px; border-radius: 50%; background: #26215C; color: #fff; display: flex; align-items: center; justify-content: center; font-size: 12px; font-weight: 600; flex-shrink: 0; margin-top: 1px; }
+  .step-body { font-size: 14px; color: #444441; }
+  .step-body strong { color: #1a1a18; }
+
+  .divider { height: 1px; background: #e5e3de; margin: 2rem 0; }
+
+  @media print {
+    body { background: white; }
+    .hero { background: #26215C !important; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  }
+</style>
+</head>
+<body>
+<div class="page">
+
+  <!-- HERO -->
+  <div class="hero">
+    <h1>Perubahan &amp; Pelestarian Lingkungan Hidup</h1>
+    <p>Ringkasan belajar lengkap — semua poin dan sub-poin dijelaskan secara spesifik dan mendalam</p>
+    <div class="toc">
+      <a href="#secA">A. Keseimbangan</a>
+      <a href="#secB">B. Pencemaran</a>
+      <a href="#secC">C. Akumulasi Pencemar</a>
+      <a href="#secD">D. Limbah Cair</a>
+      <a href="#secE">E. Limbah Padat &amp; Gas &amp; B3</a>
+      <a href="#secF">F. Dinamika Komunitas</a>
+      <a href="#secG">G. Adaptasi &amp; Mitigasi</a>
+    </div>
+  </div>
+
+  <!-- ===== A ===== -->
+  <div class="section" id="secA">
+    <div class="sec-header">
+      <span class="sec-badge ba">Bagian A</span>
+      <span class="sec-title">Keseimbangan &amp; Perubahan Lingkungan Hidup</span>
+    </div>
+
+    <div class="card">
+      <div class="card-title">A1. Definisi Lingkungan Seimbang menurut UU &amp; Kriterianya</div>
+      <div class="card-body">
+        Menurut <strong>UU No. 32 Tahun 2009</strong> tentang Perlindungan dan Pengelolaan Lingkungan Hidup, lingkungan dikatakan seimbang apabila terdapat <strong>keserasian antara komponen biotik (makhluk hidup) dan abiotik (fisik-kimia)</strong> sehingga fungsi ekosistem tetap terjaga dan produktif.
+        <div class="sub">
+          <div class="sub-item"><span class="lbl">Daya Dukung (Carrying Capacity)</span>Lingkungan mampu menopang kehidupan populasi tanpa mengalami degradasi jangka panjang. Contoh: hutan yang mampu menampung jumlah satwa tertentu tanpa kerusakan vegetasi.</div>
+          <div class="sub-item"><span class="lbl">Daya Lenting (Resilience)</span>Kemampuan ekosistem pulih sendiri setelah gangguan. Contoh: hutan yang kembali tumbuh setelah kebakaran kecil dalam waktu beberapa tahun.</div>
+          <div class="sub-item"><span class="lbl">Keanekaragaman Hayati Terjaga</span>Semakin tinggi keanekaragaman spesies, semakin stabil ekosistem karena satu spesies dapat menggantikan fungsi spesies lain yang terganggu.</div>
+          <div class="sub-item"><span class="lbl">Siklus Biogeokimia Berfungsi Normal</span>Siklus karbon, nitrogen, air, dan fosfor berlangsung tanpa gangguan berlebih — memastikan nutrien tersedia bagi semua organisme.</div>
+          <div class="sub-item"><span class="lbl">Kualitas Media Lingkungan Memenuhi Baku Mutu</span>Air, udara, dan tanah memenuhi standar kualitas yang ditetapkan pemerintah untuk peruntukan tertentu (minum, pertanian, ekosistem).</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-title">A2. Faktor Penyebab Perubahan Lingkungan</div>
+      <div class="card-body">
+        <div class="grid2">
+          <div class="mini-card">
+            <div class="mt">Faktor Alam</div>
+            <div class="mb">Terjadi tanpa campur tangan manusia, umumnya berskala besar dan sulit dicegah. <strong>Contoh:</strong> letusan gunung berapi (merusak habitat, abu vulkanik mencemari udara dan tanah), gempa bumi &amp; tsunami, banjir besar, kekeringan alami, badai tropis, wabah penyakit pada ekosistem, dan perubahan iklim alami jangka panjang.</div>
+          </div>
+          <div class="mini-card">
+            <div class="mt">Faktor Manusia (Antropogenik)</div>
+            <div class="mb">Lebih berbahaya karena berlangsung terus-menerus dan bersifat kumulatif. <strong>Contoh:</strong> deforestasi, industrialisasi, pertanian intensif (pestisida &amp; pupuk kimia), pertambangan, pembuangan limbah sembarangan, perubahan tata guna lahan, urbanisasi, dan pembakaran bahan bakar fosil.</div>
+          </div>
+        </div>
+        <div class="note-warn">Perbedaan mendasar: gangguan alam bersifat episodik (sesekali) dan ekosistem biasanya mampu pulih, sedangkan gangguan manusia bersifat kronis dan akumulatif sehingga melampaui daya lenting ekosistem.</div>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-title">A3. Pencemaran Lingkungan Hidup — Pengertian Umum</div>
+      <div class="card-body">
+        <strong>Pencemaran (polusi)</strong> adalah masuknya zat, energi, atau komponen lain ke dalam lingkungan akibat kegiatan manusia sehingga kualitasnya turun ke tingkat tertentu yang menyebabkan lingkungan tidak dapat berfungsi sesuai peruntukannya (UU 32/2009).<br><br>
+        Sumber pencemar dibedakan: <strong>Point source</strong> — lokasi tunggal teridentifikasi (cerobong pabrik, pipa pembuangan); <strong>Non-point source</strong> — tersebar luas dan sulit diidentifikasi (limpasan pestisida dari lahan pertanian, polusi kendaraan di seluruh kota).
+      </div>
+    </div>
+  </div>
+
+  <div class="divider"></div>
+
+  <!-- ===== B ===== -->
+  <div class="section" id="secB">
+    <div class="sec-header">
+      <span class="sec-badge bb">Bagian B</span>
+      <span class="sec-title">Jenis-Jenis Pencemaran Lingkungan</span>
+    </div>
+
+    <!-- B1 Pencemaran Udara -->
+    <div class="card">
+      <div class="card-title">B1. Pencemaran Udara <span class="num-badge">5 polutan utama</span></div>
+      <div class="card-body">
+        <div class="sub">
+          <div class="sub-item">
+            <span class="lbl">i. Karbon Monoksida (CO)</span>
+            Gas tidak berwarna, tidak berbau, dihasilkan dari <strong>pembakaran tidak sempurna</strong> (kendaraan bermotor, asap rokok, kompor arang, kebakaran hutan). Berbahaya karena CO berikatan dengan hemoglobin darah 250× lebih kuat daripada O₂, menyebabkan keracunan hingga kematian pada konsentrasi tinggi (≥700 ppm).
+          </div>
+          <div class="sub-item">
+            <span class="lbl">ii. Nitrogen Oksida (NOₓ)</span>
+            Mencakup NO dan NO₂. Sumber utama: <strong>pembakaran suhu tinggi</strong> di mesin kendaraan dan pembangkit listrik. NO₂ berwarna coklat kemerahan; bersama VOC dan sinar matahari membentuk <strong>kabut fotokimia (smog)</strong>. Reaksi dengan air menghasilkan asam nitrat → <strong>hujan asam</strong>. Menyebabkan iritasi saluran pernapasan.
+          </div>
+          <div class="sub-item">
+            <span class="lbl">iii. Ozon Troposferik (O₃)</span>
+            Di stratosfer ozon berfungsi melindungi bumi dari UV, namun <strong>ozon troposferik (dekat permukaan) adalah polutan berbahaya</strong>. Terbentuk dari reaksi NOₓ + VOC + sinar matahari. Merusak paru-paru manusia, menghambat fotosintesis tanaman pertanian, dan mendegradasi material karet serta plastik.
+          </div>
+          <div class="sub-item">
+            <span class="lbl">iv. Gas Rumah Kaca (GRK)</span>
+            Termasuk CO₂, CH₄, N₂O, dan HFC. Menyerap radiasi inframerah dari bumi dan mencegahnya lepas ke luar angkasa → <strong>efek rumah kaca yang diperkuat → pemanasan global → perubahan iklim</strong>. CO₂ dari bahan bakar fosil adalah kontributor terbesar; CH₄ dari peternakan dan persawahan 25× lebih kuat efek GRK-nya dari CO₂.
+          </div>
+          <div class="sub-item">
+            <span class="lbl">v. Belerang Oksida (SOₓ)</span>
+            SO₂ dan SO₃ dihasilkan dari <strong>pembakaran batu bara &amp; minyak bumi</strong> serta peleburan logam (smelter). Bereaksi dengan uap air membentuk asam sulfat (H₂SO₄) → <strong>hujan asam</strong> yang mengasamkan danau (mematikan ikan), merusak hutan, mengikis bangunan dan patung bersejarah.
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- B2 Pencemaran Air -->
+    <div class="card">
+      <div class="card-title">B2. Pencemaran Air <span class="num-badge">3 parameter + 4 sumber kegiatan manusia</span></div>
+      <div class="card-body">
+        Parameter kualitas air digunakan untuk menentukan apakah air tercemar atau tidak, sesuai baku mutu yang berlaku.
+        <div class="sub">
+          <div class="sub-item">
+            <span class="lbl">i. Parameter Fisik</span>
+            Mencakup: <strong>bau, warna, kekeruhan, suhu, dan TDS (Total Dissolved Solids)</strong>. Contoh: air sungai keruh coklat menandakan erosi tinggi; kenaikan suhu air akibat pendingin pabrik (<em>thermal pollution</em>) menurunkan kadar O₂ terlarut sehingga ikan mati.
+          </div>
+          <div class="sub-item">
+            <span class="lbl">ii. Parameter Kimia</span>
+            Mencakup: <strong>pH, BOD (Biological Oxygen Demand), COD (Chemical Oxygen Demand), DO (Dissolved Oxygen), logam berat (Pb, Hg, Cd, As), nitrat, dan fosfat</strong>. BOD tinggi → banyak bahan organik terurai → O₂ habis → zona mati anoksik. DO &lt; 4 mg/L mengancam kehidupan ikan.
+          </div>
+          <div class="sub-item">
+            <span class="lbl">iii. Parameter Biologi</span>
+            Keberadaan <strong>mikroorganisme patogen</strong> seperti <em>Escherichia coli</em>, bakteri koliform total, <em>Salmonella</em>, dan protozoa parasit (<em>Giardia</em>, <em>Cryptosporidium</em>). Air dengan total koliform &gt; 0 per 100 mL tidak memenuhi syarat air minum.
+          </div>
+          <div class="sub-item">
+            <span class="lbl">iv. Sumber Pencemaran dari Kegiatan Manusia</span>
+            <div class="grid2">
+              <div class="mini-card">
+                <div class="mt">Limbah Domestik</div>
+                <div class="mb">Air cucian, tinja, sampah dapur rumah tangga. Mengandung detergen (fosfat tinggi), patogen, dan nutrien berlebih yang memicu <strong>eutrofikasi</strong> (ledakan alga, penurunan O₂).</div>
+              </div>
+              <div class="mini-card">
+                <div class="mt">Limbah Industri</div>
+                <div class="mb">Mengandung logam berat, senyawa kimia organik toksik, dan panas. Contoh: limbah industri tekstil mengandung pewarna azo sintetis beracun dan Cr⁶⁺.</div>
+              </div>
+              <div class="mini-card">
+                <div class="mt">Limbah Pertanian</div>
+                <div class="mb">Limpasan pupuk (nitrat, fosfat) dan pestisida dari lahan → eutrofikasi badan air dan kontaminasi air tanah. Nitrat berlebih menyebabkan <em>methemoglobinemia</em> pada bayi.</div>
+              </div>
+              <div class="mini-card">
+                <div class="mt">Limbah Pertambangan</div>
+                <div class="mb">Air asam tambang (AMD) dari oksidasi pirit, sedimen, dan logam berat (merkuri pada tambang emas rakyat/PETI) mencemari sungai sekitar secara masif.</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- B3 Pencemaran Tanah -->
+    <div class="card">
+      <div class="card-title">B3. Pencemaran Tanah</div>
+      <div class="card-body">
+        Masuknya polutan ke dalam tanah sehingga <strong>fungsi tanah sebagai media tumbuh, penyangga ekosistem, dan filter air terganggu</strong>.<br><br>
+        <strong>Sumber utama:</strong> pembuangan sampah padat (terutama plastik dan B3 rumah tangga), tumpahan bahan kimia industri, penggunaan pestisida/herbisida berlebih, deposisi asam dari hujan asam, kebocoran tangki bahan bakar bawah tanah (LUST), dan lumpur tailing pertambangan.<br><br>
+        <strong>Dampak:</strong> tanah menjadi asam atau basa, organisme tanah (cacing tanah, bakteri nitrifikasi, fungi mikoriza) mati, produktivitas pertanian menurun drastis, dan kontaminan meresap ke air tanah mengancam sumber air minum.
+      </div>
+    </div>
+
+    <!-- B4 Pencemaran Suara -->
+    <div class="card">
+      <div class="card-title">B4. Pencemaran Suara (Kebisingan) <span class="num-badge">4 tipe</span></div>
+      <div class="card-body">
+        Kebisingan adalah bunyi yang tidak dikehendaki dan melampaui batas ambang aman (<strong>&gt; 85 dB untuk paparan 8 jam/hari</strong>). Dibedakan menjadi empat tipe berdasarkan pola waktunya:
+        <table class="tbl">
+          <tr><th>Tipe</th><th>Ciri Khas</th><th>Contoh Nyata</th></tr>
+          <tr><td><strong>i. Impulsif</strong></td><td>Bunyi sangat singkat (&lt; 1 detik), tiba-tiba, intensitas sangat tinggi</td><td>Ledakan, tembakan senjata, palu besi jatuh</td></tr>
+          <tr><td><strong>ii. Impulsif Kontinu</strong></td><td>Bunyi impulsif berulang-ulang secara terus-menerus dengan irama teratur</td><td>Mesin pres/stamping di pabrik manufaktur</td></tr>
+          <tr><td><strong>iii. Semi Kontinu</strong></td><td>Bunyi kontinu yang terputus-putus sesekali atau bervariasi tingkat kebisingannya</td><td>Lalu lintas jalan raya, pesawat terbang, kereta api</td></tr>
+          <tr><td><strong>iv. Kontinu</strong></td><td>Bunyi berlangsung terus-menerus hampir tanpa jeda dan fluktuasi intensitas kecil</td><td>Mesin pabrik aktif, generator listrik, kipas industri besar</td></tr>
+        </table>
+        <div class="note">Dampak kesehatan: gangguan pendengaran permanen (NIHL — Noise-Induced Hearing Loss), stres kronis, hipertensi, gangguan tidur, penurunan konsentrasi, dan gangguan komunikasi.</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="divider"></div>
+
+  <!-- ===== C ===== -->
+  <div class="section" id="secC">
+    <div class="sec-header">
+      <span class="sec-badge bc">Bagian C</span>
+      <span class="sec-title">Akumulasi Bahan Pencemar dalam Rantai Makanan</span>
+    </div>
+    <div class="card">
+      <div class="card-body">
+        <strong>Biomagnifikasi (Bioamplifikasi)</strong> adalah fenomena peningkatan konsentrasi polutan persisten (tidak dapat terurai secara biologis) di setiap tingkat trofik rantai makanan secara berlipat ganda.<br><br>
+        <strong>Polutan yang terlibat:</strong> DDT dan pestisida organoklorin, merkuri organik (metilmerkuri), PCB (Polychlorinated Biphenyls), dioksin, timbal (Pb), dan kadmium (Cd).<br><br>
+        <strong>Mekanisme:</strong> Polutan masuk ke produsen (fitoplankton, tanaman) dalam konsentrasi kecil → dimakan konsumen tingkat I (ikan kecil, herbivora) → ikan kecil dimakan predator lebih besar → hingga predator puncak (manusia, elang, lumba-lumba). Karena polutan ini larut dalam lemak (<em>lipophilic</em>) dan tidak diekskresikan, konsentrasinya <strong>meningkat 10–100.000× di setiap kenaikan tingkat trofik</strong>.
+        <div class="sub">
+          <div class="sub-item"><span class="lbl">Contoh 1 — DDT &amp; Burung Elang Botak (AS, 1960–70-an)</span>DDT dari pertanian masuk ke rantai makanan perairan. DDT menghambat metabolisme kalsium pada elang botak, menyebabkan cangkang telur sangat tipis dan hancur sebelum menetas → populasi elang hampir punah. Pemulihan terjadi setelah DDT dilarang (1972).</div>
+          <div class="sub-item"><span class="lbl">Contoh 2 — Merkuri &amp; Penyakit Minamata (Jepang, 1956)</span>Pabrik kimia Chisso membuang limbah metilmerkuri ke Teluk Minamata → plankton → kerang &amp; ikan → masyarakat nelayan → kerusakan sistem saraf permanen, kelumpuhan, kematian, dan cacat lahir pada bayi.</div>
+        </div>
+        <div class="note-warn">Kunci: semakin tinggi posisi dalam rantai makanan, semakin tinggi konsentrasi polutan dalam tubuh. Manusia sebagai top predator omnivora paling rentan terhadap biomagnifikasi.</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="divider"></div>
+
+  <!-- ===== D ===== -->
+  <div class="section" id="secD">
+    <div class="sec-header">
+      <span class="sec-badge bd">Bagian D</span>
+      <span class="sec-title">Penanganan Limbah Cair</span>
+    </div>
+
+    <div class="card">
+      <div class="card-title">D-i. Pendekatan Teknis &amp; Non-Teknis</div>
+      <div class="card-body">
+        <div class="grid2">
+          <div class="mini-card">
+            <div class="mt">Pendekatan Teknis</div>
+            <div class="mb">Menggunakan rekayasa teknologi untuk mengolah limbah: instalasi pengolahan air limbah (IPAL), sistem perpipaan sanitasi, reaktor biologis aerob/anaerob, filtrasi membran, sedimentasi, dan desinfeksi UV atau klorin.</div>
+          </div>
+          <div class="mini-card">
+            <div class="mt">Pendekatan Non-Teknis</div>
+            <div class="mb">Regulasi dan penegakan hukum, kebijakan standar baku mutu air limbah (Permen LHK), perizinan pembuangan limbah, audit lingkungan, edukasi masyarakat, dan insentif ekonomi (pajak/subsidi hijau) untuk mendorong kepatuhan.</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-title">D-ii. Sistem Penanganan Limbah Cair Domestik <span class="num-badge">3 sistem</span></div>
+      <div class="card-body">
+        <div class="sub">
+          <div class="sub-item">
+            <span class="lbl">1. Cubluk (Pit Latrine)</span>
+            Lubang galian tanah sederhana untuk menampung dan mengolah tinja secara anaerob di tempat. Cocok untuk daerah pedesaan terpencil berpenduduk jarang dan lahan luas. <strong>Kelebihan:</strong> sangat murah dan mudah dibuat. <strong>Kekurangan:</strong> risiko mencemari air tanah dangkal jika jarak dari sumber air kurang dari 10 meter, kapasitas terbatas, dan harus dipindah setelah penuh.
+          </div>
+          <div class="sub-item">
+            <span class="lbl">2. Tangki Septik Konvensional &amp; Tangki Septik Biofilter</span>
+            <strong>Tangki septik konvensional:</strong> bak kedap air untuk sedimentasi padatan (sludge), pengapungan lemak (scum), dan penguraian anaerob, kemudian effluen mengalir ke bidang resapan (sumur resapan/leach field) di tanah.<br>
+            <strong>Tangki septik biofilter:</strong> versi lebih canggih — dilengkapi media biofilter berisi bakteri yang membentuk biofilm untuk menguraikan BOD lebih efisien. Effluen jauh lebih bersih, cocok untuk kawasan padat penduduk di perkotaan.
+          </div>
+          <div class="sub-item">
+            <span class="lbl">3. IPLCD — Instalasi Pengolahan Limbah Cair Domestik</span>
+            Sistem terpusat skala besar yang mengolah air limbah rumah tangga dari seluruh kawasan perumahan atau perkotaan. Tahapan pengolahan: <br>
+            → <strong>Primer</strong> (penyaringan kasar/bar screen, sedimentasi awal di tangki pengendap) <br>
+            → <strong>Sekunder</strong> (penguraian biologis aerob di reaktor lumpur aktif/activated sludge atau anaerob) <br>
+            → <strong>Tersier</strong> (desinfeksi klorin/UV, filtrasi pasir/membran untuk menghilangkan nutrien N dan P) <br>
+            → Effluen layak dibuang ke badan air atau digunakan kembali (reklamasi air).
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-title">D-iii. Sistem Penanganan Limbah Cair Industri <span class="num-badge">2 sistem</span></div>
+      <div class="card-body">
+        <div class="sub">
+          <div class="sub-item">
+            <span class="lbl">1. Sistem Setempat (On-site)</span>
+            Setiap industri membangun dan mengoperasikan IPAL sendiri di lokasi pabrik. Limbah diolah sesuai karakteristik spesifik industri tersebut sebelum dibuang ke badan air atau saluran umum. <strong>Keunggulan:</strong> pengendalian kualitas spesifik dan akuntabilitas jelas. Contoh: IPAL pabrik kertas (menghilangkan lignin, warna), IPAL pabrik elektroplating (menetralkan logam berat).
+          </div>
+          <div class="sub-item">
+            <span class="lbl">2. Sistem Terpusat (Off-site / Kawasan)</span>
+            Limbah cair dari banyak industri dalam satu kawasan industri dikumpulkan melalui jaringan saluran tertutup dan diolah bersama di satu IPAL kawasan (WWTP terpadu). <strong>Keunggulan:</strong> lebih ekonomis untuk industri kecil-menengah, manajemen lebih efisien, skala ekonomi.
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="divider"></div>
+
+  <!-- ===== E ===== -->
+  <div class="section" id="secE">
+    <div class="sec-header">
+      <span class="sec-badge be">Bagian E</span>
+      <span class="sec-title">Penanganan Limbah Padat, Gas &amp; B3</span>
+    </div>
+
+    <div class="card">
+      <div class="card-title">E-i. Limbah Padat Domestik vs Non-Domestik</div>
+      <div class="card-body">
+        <strong>Limbah padat domestik:</strong> sampah rumah tangga sehari-hari (sisa makanan, kertas, plastik, kaca, logam, kain) yang dihasilkan dari aktivitas pemukiman.<br><br>
+        <strong>Limbah padat non-domestik:</strong> limbah dari industri (slag, abu terbang), pertanian (jerami, kulit padi, kemasan pestisida), pertambangan (tailing, batuan samping), fasilitas umum (sampah pasar, jalan), dan fasilitas kesehatan (limbah medis padat). Karakteristik, volume, dan bahayanya berbeda sehingga memerlukan penanganan khusus yang berbeda pula.
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-title">E-i-1. Meminimalkan Limbah Padat dengan 9R</div>
+      <div class="card-body">
+        Hierarki pengelolaan limbah dari yang paling diutamakan hingga pilihan terakhir:
+        <div class="pill-row">
+          <span class="tag tg">1. Rethink — pikirkan ulang kebutuhan nyata</span>
+          <span class="tag tg">2. Refuse — tolak produk berkemasan berlebih</span>
+          <span class="tag tg">3. Reduce — kurangi pemakaian sumber daya</span>
+          <span class="tag tg">4. Reuse — gunakan kembali tanpa pengolahan</span>
+          <span class="tag tb">5. Repair — perbaiki sebelum membuang</span>
+          <span class="tag tb">6. Refurbish — renovasi/perbarui produk lama</span>
+          <span class="tag tb">7. Remanufacture — produksi ulang komponen</span>
+          <span class="tag to">8. Repurpose — ubah fungsi menjadi produk baru</span>
+          <span class="tag to">9. Recycle — daur ulang material menjadi bahan baku</span>
+        </div>
+        <div class="note">Prinsip: semakin awal dalam hierarki 9R, semakin besar manfaat lingkungan dan efisiensi sumber daya. Recycle adalah opsi terakhir sebelum pembuangan — bukan solusi utama.</div>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-title">E-ii. Cara Penanganan Limbah Padat / Sampah <span class="num-badge">6 metode</span></div>
+      <div class="card-body">
+        <div class="sub">
+          <div class="sub-item"><span class="lbl">1. Penimbunan Terbuka (Open Dumping)</span>Sampah ditimbun di lahan terbuka tanpa perlakuan apapun. Metode paling primitif dan tidak disarankan: mencemari tanah dan air tanah, menghasilkan gas metana dan H₂S, menjadi sarang vektor penyakit (tikus, lalat, nyamuk), dan menimbulkan bau tak sedap.</div>
+          <div class="sub-item"><span class="lbl">2. Sanitary Landfill (Penimbunan Berlapis dengan Tanah)</span>Sampah ditimbun dalam sel-sel berlapis dan setiap lapisan ditutup dengan tanah compacted. Dilengkapi lapisan geomembran kedap, sistem drainase lindi (leachate collection), dan sumur pemantau kualitas air tanah. Jauh lebih aman dari open dumping.</div>
+          <div class="sub-item"><span class="lbl">3. Pembakaran (Incineration)</span>Sampah dibakar pada suhu tinggi (850–1.200°C) di insinerator khusus. Mengurangi volume sampah hingga 90%, menghasilkan energi listrik (Waste-to-Energy/WtE). Namun menghasilkan abu beracun (fly ash &amp; bottom ash mengandung dioxin) yang harus dikelola sebagai B3 jika tidak dikendalikan dengan benar.</div>
+          <div class="sub-item"><span class="lbl">4. Penghancuran (Shredding/Grinding/Pulverizing)</span>Sampah dihancurkan secara mekanis menjadi partikel kecil untuk mempermudah proses lanjutan — pengangkutan lebih efisien, mempercepat dekomposisi di landfill, atau mempersiapkan untuk daur ulang material tertentu.</div>
+          <div class="sub-item"><span class="lbl">5. Pengomposan (Composting)</span>Sampah organik (sisa makanan, daun, jerami) diuraikan oleh mikroorganisme dalam kondisi aerob (kompos aerobik) atau anaerob (biogas + digestat) menjadi <strong>humus/kompos</strong> yang menyuburkan tanah. Contoh: kompos dari sampah dapur dan daun kering di skala rumah tangga maupun skala kawasan.</div>
+          <div class="sub-item"><span class="lbl">6. Pemanfaatan sebagai Pakan Ternak</span>Sampah organik tertentu yang tidak terkontaminasi B3 (sisa sayur, buah, ampas tahu) dapat langsung dimanfaatkan sebagai pakan babi atau unggas setelah melalui seleksi, pemilahan, dan perlakuan sanitasi sederhana (pemasakan/pengukusan).</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-title">E-iii. Penanganan Limbah Gas <span class="num-badge">4 teknologi</span></div>
+      <div class="card-body">
+        <div class="sub">
+          <div class="sub-item"><span class="lbl">1. Filter Udara (Baghouse Filter / Fabric Filter)</span>Gas kotor dari cerobong dialirkan melalui kain serat sintetis atau keramik yang menangkap partikel padat (debu, abu, serbuk logam). Efisiensi tinggi untuk partikel halus (PM₁₀, PM₂.₅). Digunakan di pabrik semen, baja, dan pengolahan kayu.</div>
+          <div class="sub-item"><span class="lbl">2. Pengendapan Siklon (Cyclone Separator)</span>Memanfaatkan gaya sentrifugal: gas kotor masuk secara tangensial ke tabung kerucut, berputar cepat, partikel berat terlempar ke dinding dan jatuh ke bawah sebagai abu, sedangkan gas bersih keluar dari atas. Cocok untuk partikel kasar (&gt; 10 µm). Murah dan tanpa bagian bergerak.</div>
+          <div class="sub-item"><span class="lbl">3. Filter Basah (Wet Scrubber) &amp; Pengendapan Gravitasi</span><strong>Wet scrubber:</strong> gas dikontakkan dengan semprotan air atau larutan penyerap (NaOH untuk SO₂, HCl) dalam kolom vertikal — gas polutan larut atau bereaksi kimia dengan cairan penyerap. Sangat efektif untuk gas kimia berbahaya.<br><strong>Pengendapan gravitasi (Gravity Settling Chamber):</strong> gas dialirkan ke ruang besar sehingga kecepatannya melambat drastis, partikel besar (≥50 µm) mengendap di dasar karena gravitasi. Biaya rendah tapi hanya efektif untuk partikel sangat kasar.</div>
+          <div class="sub-item"><span class="lbl">4. Pengendapan Elektrostatik (ESP — Electrostatic Precipitator)</span>Partikel dalam gas diberi muatan listrik negatif oleh elektroda discharge, lalu tertarik ke pelat kolektor bermuatan positif dan menempel di sana, kemudian dijatuhkan secara berkala (rapping). Efisiensi sangat tinggi (&gt;99%) bahkan untuk partikel sangat halus (PM₂.₅). Digunakan di PLTU batu bara dan pabrik semen besar.</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-title">E-iv. Penanganan Limbah B3 (Bahan Berbahaya &amp; Beracun)</div>
+      <div class="card-body">
+        <strong>Limbah B3</strong> adalah limbah yang karena sifat/konsentrasinya dapat mencemari dan/atau membahayakan kesehatan dan lingkungan. Karakteristik B3: mudah meledak, mudah terbakar, reaktif, beracun, infeksius, atau korosif.
+        <div class="sub">
+          <div class="sub-item"><span class="lbl">1. B3 dari Kegiatan Industri</span>Pelarut organik (toluena, aseton), logam berat (Pb, Cd, Cr⁶⁺), asam/basa kuat, sisa katalis kimia, minyak pelumas bekas. Contoh: limbah galvanis mengandung kromium heksavalen yang bersifat karsinogen kuat.</div>
+          <div class="sub-item"><span class="lbl">2. B3 dari Kegiatan Rumah Sakit</span>Limbah infeksius (jarum suntik, perban, darah, jaringan tubuh), limbah farmasi kedaluwarsa, bahan kimia laboratorium, dan limbah radioaktif dari unit radiologi. Wajib dimusnahkan dengan insinerator khusus medis bersuhu ≥ 850°C atau diautoklaf untuk limbah infeksius.</div>
+          <div class="sub-item"><span class="lbl">3. B3 dari Kegiatan Rumah Tangga</span>Baterai bekas (Pb, Cd, Hg), cat dan thinner, aerosol, lampu fluoresen (mengandung Hg), produk pembersih keras, dan obat-obatan kedaluwarsa. Sering diabaikan masyarakat padahal sangat berbahaya jika dibuang ke TPS biasa.</div>
+          <div class="sub-item"><span class="lbl">4. B3 dari Kegiatan Pertanian</span>Kemasan pestisida, herbisida, dan fungisida bekas (sangat toksik); pupuk kimia berlebih yang menyebabkan kontaminasi tanah; antibiotik dan hormon pertumbuhan pada peternakan intensif.</div>
+          <div class="sub-item">
+            <span class="lbl">5. Lima Kewajiban Mengelola Limbah B3 (PP No. 22 Tahun 2021)</span>
+            <div class="grid2">
+              <div class="mini-card"><div class="mt">① Identifikasi &amp; Pelabelan</div><div class="mb">Setiap penghasil wajib mengidentifikasi jenis limbah B3, memberi label/simbol bahaya, dan mencatat dalam logbook manifes.</div></div>
+              <div class="mini-card"><div class="mt">② Penyimpanan Sementara</div><div class="mb">Maksimal 90 hari (180 hari untuk industri kecil) di TPS B3 berlisensi dengan konstruksi khusus, berlabel, dan terpisah dari limbah lain.</div></div>
+              <div class="mini-card"><div class="mt">③ Pengangkutan</div><div class="mb">Hanya oleh transporter berlisensi KLHK dengan kendaraan khusus, label, dan dokumen manifes elektronik (e-manifest).</div></div>
+              <div class="mini-card"><div class="mt">④ Pengolahan &amp; Pemusnahan</div><div class="mb">Di fasilitas pengolah B3 berlisensi: insinerator, stabilisasi-solidifikasi, bioremediasi, atau pengolahan fisik-kimia.</div></div>
+              <div class="mini-card"><div class="mt">⑤ Penimbunan Akhir</div><div class="mb">Di landfill B3 kelas I dengan lapisan pengaman ganda (geomembran HDPE), sistem pengumpulan lindi, dan sumur pemantau air tanah.</div></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="divider"></div>
+
+  <!-- ===== F ===== -->
+  <div class="section" id="secF">
+    <div class="sec-header">
+      <span class="sec-badge bf">Bagian F</span>
+      <span class="sec-title">Dinamika Komunitas</span>
+    </div>
+
+    <div class="card">
+      <div class="card-title">F-i. Perubahan Komunitas: Siklis &amp; Non-Siklis</div>
+      <div class="card-body">
+        <div class="grid2">
+          <div class="mini-card">
+            <div class="mt">Perubahan Siklis</div>
+            <div class="mb">Terjadi secara berulang dan dapat diprediksi mengikuti siklus waktu yang teratur. <strong>Contoh:</strong> perubahan komposisi komunitas sesuai musim (musim hujan vs kemarau), ritme pasang-surut pada komunitas intertidal, siklus harian aktivitas hewan nokturnal vs diurnal, dan perubahan komposisi fitoplankton mengikuti siklus nutrien musiman.</div>
+          </div>
+          <div class="mini-card">
+            <div class="mt">Perubahan Non-Siklis (Terarah)</div>
+            <div class="mb">Terjadi secara searah dan tidak berulang, mengarah ke kondisi komunitas yang berbeda dari sebelumnya. Ini adalah dasar dari proses suksesi — komunitas berubah secara bertahap dan progresif menuju titik akhir (klimaks) tanpa kembali ke kondisi awal.</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-title">F-ii. Suksesi — Pengertian Dasar</div>
+      <div class="card-body">
+        <strong>Suksesi ekologi</strong> adalah proses perubahan komposisi spesies dan struktur komunitas secara bertahap, terarah, dan dapat diprediksi sepanjang waktu hingga mencapai <strong>komunitas klimaks</strong> — kondisi stabil yang berada dalam keseimbangan dinamis dengan iklim dan kondisi setempat.<br><br>
+        Setiap tahap peralihan disebut <strong>sere</strong>. Organisme yang pertama kali menghuni lahan kosong disebut <strong>spesies perintis (pioneer species)</strong> — biasanya tahan kondisi ekstrem (kekeringan, minim nutrien) dan berfungsi memperbaiki lingkungan agar bisa dihuni organisme yang lebih kompleks.
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-title">F-iii. Suksesi Primer &amp; 7 Tahap Urutannya</div>
+      <div class="card-body">
+        Terjadi di lahan yang <strong>sama sekali belum pernah dihuni makhluk hidup</strong> atau telah kehilangan semua materi organik dan tanah. Prosesnya sangat lambat, membutuhkan ratusan hingga ribuan tahun.<br>
+        <strong>Contoh lokasi:</strong> hamparan lava beku dari letusan gunung berapi, batu karang yang baru tersingkap, dasar danau yang baru mengering, gletser yang baru mencair.<br><br>
+        <strong>7 Tahap Urutan Perkembangan Suksesi Primer:</strong>
+        <div style="margin-top:12px">
+          <div class="step-row"><div class="step-num">1</div><div class="step-body"><strong>Nudasi (Lahan Gundul Total)</strong> — substrat baru tanpa tanah, bahan organik, dan organisme apapun. Contoh: hamparan lava basalt yang baru membeku dan mendingin.</div></div>
+          <div class="step-row"><div class="step-num">2</div><div class="step-body"><strong>Migrasi (Invasi)</strong> — spora, biji, kista, dan organisme kecil terbawa angin, air, atau hewan datang ke lahan dan mencoba bertahan hidup.</div></div>
+          <div class="step-row"><div class="step-num">3</div><div class="step-body"><strong>Ekesis (Pendirian Pioneer)</strong> — spesies perintis berhasil tumbuh dan berkembang biak: lichen (lumut kerak = simbiosis alga+fungi) dan alga tanah. Mereka menghasilkan asam organik yang melapukkan batuan menjadi mineral awal.</div></div>
+          <div class="step-row"><div class="step-num">4</div><div class="step-body"><strong>Agregasi &amp; Kompetisi</strong> — populasi pioneer berkembang dan membentuk koloni; mulai ada persaingan antar individu dan spesies untuk ruang, cahaya, dan nutrien yang sangat terbatas.</div></div>
+          <div class="step-row"><div class="step-num">5</div><div class="step-body"><strong>Reaksi (Modifikasi Habitat)</strong> — pioneer mengubah lingkungan secara positif: dekomposisi lichen menambah bahan organik → humus awal terbentuk → partikel mineral + humus = tanah primitif → memungkinkan tumbuhan lumut (bryophyta) dan paku-pakuan masuk.</div></div>
+          <div class="step-row"><div class="step-num">6</div><div class="step-body"><strong>Suksesi Bertahap (Sere Berlanjut)</strong> — komunitas berganti dalam urutan bertahap: lumut kerak → lumut daun → herba/rumput pionir → semak belukar → pohon pionir cepat tumbuh (pinus, akasia, birch) → hutan sekunder muda. Setiap sere memperkaya tanah untuk komunitas berikutnya.</div></div>
+          <div class="step-row"><div class="step-num">7</div><div class="step-body"><strong>Komunitas Klimaks</strong> — komunitas stabil dan beragam yang sesuai dengan iklim setempat. Di Kalimantan: hutan hujan tropis. Di Eropa Barat: hutan gugur beriklim sedang (<em>temperate deciduous forest</em>). Keanekaragaman hayati tinggi, biomassa besar, produktivitas stabil.</div></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-title">F-iv. Suksesi Sekunder</div>
+      <div class="card-body">
+        Terjadi di lahan yang <strong>pernah dihuni komunitas sebelumnya tetapi mengalami gangguan berat</strong> sehingga komunitas asal musnah atau rusak parah, namun <strong>lapisan tanah, benih dorman, rizom, dan spora masih tersisa</strong> di substrat.<br><br>
+        <strong>Contoh:</strong> hutan yang terbakar dan meninggalkan tanah berhumus, lahan pertanian yang ditinggalkan (<em>old-field succession</em>), bekas penebangan hutan, padang rumput yang hancur akibat banjir.<br><br>
+        <strong>Perbedaan dengan suksesi primer:</strong>
+        <table class="tbl">
+          <tr><th>Aspek</th><th>Suksesi Primer</th><th>Suksesi Sekunder</th></tr>
+          <tr><td>Kondisi awal</td><td>Tidak ada tanah atau organisme sama sekali</td><td>Ada sisa tanah, benih dorman, rizom</td></tr>
+          <tr><td>Kecepatan proses</td><td>Sangat lambat: ratusan–ribuan tahun</td><td>Lebih cepat: puluhan–ratusan tahun</td></tr>
+          <tr><td>Spesies perintis</td><td>Lichen, alga, lumut (tahan ekstrem)</td><td>Tumbuhan herba, rumput, semak dari benih dorman</td></tr>
+          <tr><td>Contoh nyata</td><td>Lava Gunung Krakatau, gletser mencair</td><td>Bekas hutan terbakar, ladang terbengkalai</td></tr>
+        </table>
+      </div>
+    </div>
+  </div>
+
+  <div class="divider"></div>
+
+  <!-- ===== G ===== -->
+  <div class="section" id="secG">
+    <div class="sec-header">
+      <span class="sec-badge bg">Bagian G</span>
+      <span class="sec-title">Adaptasi &amp; Mitigasi terhadap Perubahan Lingkungan</span>
+    </div>
+
+    <div class="card">
+      <div class="card-title">G-i. 5 Strategi Adaptasi terhadap Perubahan Lingkungan</div>
+      <div class="card-body">
+        <strong>Adaptasi</strong> adalah upaya menyesuaikan sistem alam dan manusia terhadap dampak perubahan lingkungan yang <em>sudah terjadi atau diperkirakan akan terjadi</em>, guna mengurangi kerugian dan memanfaatkan peluang baru. Adaptasi <em>merespons dampak</em>, bukan menyerang penyebab.
+        <div class="sub">
+          <div class="sub-item"><span class="lbl">1. Adaptasi Infrastruktur</span>Membangun infrastruktur yang tahan dampak iklim: tanggul pantai dan reklamasi untuk menghadapi kenaikan muka laut, saluran drainase kota berkapasitas besar untuk menghadapi intensitas hujan ekstrem, bangunan tahan panas dengan insulasi tinggi, dan jembatan dengan toleransi termal lebih besar.</div>
+          <div class="sub-item"><span class="lbl">2. Adaptasi Pertanian</span>Mengembangkan dan menyebarkan varietas tanaman tahan kekeringan (padi Inpari), tahan banjir (padi FR13A toleran rendaman), atau tahan salinitas; menggeser jadwal tanam menyesuaikan pergeseran musim; menggunakan sistem irigasi hemat air seperti <em>drip irrigation</em> atau SRI (<em>System of Rice Intensification</em>).</div>
+          <div class="sub-item"><span class="lbl">3. Adaptasi Berbasis Ekosistem (EbA)</span>Memanfaatkan jasa ekosistem alami sebagai infrastruktur adaptasi: restorasi hutan mangrove sebagai pelindung pantai alami dari abrasi dan gelombang badai; revegetasi dan reboisasi Daerah Aliran Sungai (DAS) untuk mengurangi erosi, banjir, dan longsor; pemulihan lahan gambut untuk mengurangi risiko kebakaran.</div>
+          <div class="sub-item"><span class="lbl">4. Adaptasi Sosial &amp; Kelembagaan</span>Pengembangan sistem peringatan dini bencana hidrometeorologi berbasis komunitas; asuransi pertanian berbasis indeks iklim; edukasi dan penguatan kapasitas masyarakat; diversifikasi sumber penghidupan; dan relokasi terencana permukiman dari zona risiko banjir, longsor, dan kenaikan muka laut (managed retreat).</div>
+          <div class="sub-item"><span class="lbl">5. Adaptasi Kesehatan</span>Penguatan sistem kesehatan untuk menghadapi perluasan penyakit tropis dan vektor yang bergeser (malaria, dengue, chikungunya); jaminan akses air bersih di daerah kering; pengembangan sistem pendingin terjangkau untuk gelombang panas; dan respons cepat terhadap bencana terkait iklim.</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-title">G-ii. 7 Sektor Mitigasi Perubahan Lingkungan</div>
+      <div class="card-body">
+        <strong>Mitigasi</strong> adalah upaya untuk <em>mengurangi emisi gas rumah kaca (sumber)</em> atau <em>meningkatkan penyerapan karbon (sink)</em> guna memperlambat atau membatasi besarnya perubahan iklim itu sendiri. Mitigasi <em>menyerang penyebab</em>, bukan hanya merespons dampak.
+        <div class="sub">
+          <div class="sub-item"><span class="lbl">1. Sektor Energi</span>Transisi dari bahan bakar fosil ke energi terbarukan (PLTS, PLTA, PLTB, geotermal); peningkatan efisiensi energi di bangunan dan proses industri; elektrifikasi sistem pemanas; dan pengembangan jaringan listrik pintar (smart grid) untuk mengintegrasikan energi terbarukan intermiten.</div>
+          <div class="sub-item"><span class="lbl">2. Sektor Transportasi</span>Percepatan adopsi kendaraan listrik (EV) dan pengembangan infrastruktur pengisian; bahan bakar rendah karbon (hidrogen hijau, bioetanol dari limbah pertanian); perluasan transportasi publik massal (MRT, BRT); dan perencanaan kota kompak (<em>transit-oriented development</em>) untuk mengurangi ketergantungan kendaraan pribadi.</div>
+          <div class="sub-item"><span class="lbl">3. Sektor Industri</span>Efisiensi proses produksi (lean manufacturing); substitusi bahan baku berbasis fosil dengan alternatif rendah karbon; teknologi Carbon Capture and Storage (CCS) untuk industri berat (semen, baja, kimia); penerapan ekonomi sirkular dan daur ulang material untuk mengurangi kebutuhan bahan baku primer.</div>
+          <div class="sub-item"><span class="lbl">4. Sektor Kehutanan &amp; Lahan (AFOLU)</span>Menghentikan deforestasi dan degradasi hutan (REDD+); reforestasi dan aforestasi di lahan kritis; pengelolaan hutan lestari bersertifikat; restorasi ekosistem gambut yang mengalami drainase; dan pertanian konservasi yang meningkatkan karbon organik tanah.</div>
+          <div class="sub-item"><span class="lbl">5. Sektor Pertanian</span>Manajemen air sawah intermiten (<em>alternate wetting and drying</em>) untuk mengurangi emisi CH₄ dari anaerob; penggunaan pupuk nitrogen presisi untuk menekan emisi N₂O; manajemen kotoran hewan (biogester untuk menangkap CH₄); dan agroforestri yang meningkatkan cadangan karbon lahan.</div>
+          <div class="sub-item"><span class="lbl">6. Sektor Pengelolaan Limbah</span>Mengurangi timbunan sampah organik di TPA (sumber utama CH₄); pemanfaatan gas metana dari TPA sebagai energi listrik (<em>landfill gas recovery</em>); pengomposan dan pengolahan anaerobik sampah organik; daur ulang material (menghindari emisi dari produksi bahan baku baru); dan pengolahan air limbah untuk mengurangi N₂O.</div>
+          <div class="sub-item"><span class="lbl">7. Sektor Bangunan &amp; Permukiman</span>Desain dan sertifikasi bangunan hijau (<em>green building</em> — standar EDGE, GREENSHIP, LEED) dengan efisiensi energi dan air tinggi; material bangunan rendah karbon (beton rendah semen, kayu terstruktur/CLT); sistem pendingin hemat energi dengan refrigeran ramah iklim (non-HFC); dan pemasangan PLTS atap secara masif.</div>
+        </div>
+        <div class="note-warn"><strong>Perbedaan kunci:</strong> Adaptasi = "Kita menyesuaikan diri dengan dampak yang sudah ada." Mitigasi = "Kita mengurangi penyebabnya agar dampak tidak makin parah." Keduanya wajib dilakukan bersamaan — mitigasi tanpa adaptasi membiarkan kerentanan saat ini, adaptasi tanpa mitigasi berarti dampak terus memburuk.</div>
+      </div>
+    </div>
+  </div>
+
+</div>
+</body>
+</html>
