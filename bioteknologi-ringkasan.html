@@ -1,0 +1,957 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <!-- PWA -->
+<link rel="manifest" href="manifest.json">
+<link rel="apple-touch-icon" href="icon-192.png">
+<meta name="theme-color" content="#26215C">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+
+<script>
+  if ('serviceWorker' in navigator) {
+    navigator.serviceWorker.register('/service-worker.js');
+  }
+</script>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Ringkasan Bioteknologi — Biologi</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;900&family=Source+Sans+3:wght@300;400;600;700&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --navy: #0d1b2a;
+    --blue: #1b4f8a;
+    --teal: #1a7a6e;
+    --cyan: #0ea5e9;
+    --mint: #6ee7b7;
+    --pale: #e0f2fe;
+    --cream: #f0f9ff;
+    --gold: #fbbf24;
+    --amber: #f59e0b;
+    --coral: #ef4444;
+    --purple: #7c3aed;
+    --lavender: #ede9fe;
+    --text: #0f2a3d;
+    --muted: #4a6070;
+    --success: #059669;
+  }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body {
+    font-family: 'Source Sans 3', sans-serif;
+    background: var(--cream);
+    color: var(--text);
+    line-height: 1.75;
+  }
+
+  header {
+    background: linear-gradient(135deg, var(--navy) 0%, #1a3556 60%, #0d3349 100%);
+    color: white;
+    padding: 3rem 2rem 2.5rem;
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+  }
+  header::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(ellipse at 25% 60%, rgba(14,165,233,0.2) 0%, transparent 55%),
+                radial-gradient(ellipse at 75% 20%, rgba(110,231,183,0.15) 0%, transparent 50%);
+  }
+  .badge {
+    display: inline-block;
+    background: var(--gold);
+    color: var(--navy);
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.72rem;
+    font-weight: 700;
+    letter-spacing: 0.15em;
+    padding: 0.3rem 1rem;
+    border-radius: 2rem;
+    margin-bottom: 1rem;
+    position: relative;
+  }
+  header h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(2rem, 5vw, 3.2rem);
+    font-weight: 900;
+    position: relative;
+    letter-spacing: -0.02em;
+    line-height: 1.15;
+  }
+  header h1 span { color: var(--mint); }
+  header p { margin-top: 0.75rem; color: rgba(255,255,255,0.65); font-size: 0.95rem; position: relative; }
+
+  nav {
+    background: var(--blue);
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.2rem;
+    padding: 0.7rem 1.5rem;
+    justify-content: center;
+  }
+  nav a {
+    color: rgba(255,255,255,0.82);
+    text-decoration: none;
+    font-size: 0.78rem;
+    font-weight: 600;
+    padding: 0.28rem 0.7rem;
+    border-radius: 1rem;
+    transition: all 0.2s;
+  }
+  nav a:hover { background: rgba(255,255,255,0.2); color: white; }
+
+  main { max-width: 920px; margin: 0 auto; padding: 2rem 1.5rem 5rem; }
+
+  .section {
+    margin-bottom: 2.5rem;
+    border-radius: 1rem;
+    overflow: hidden;
+    box-shadow: 0 4px 24px rgba(13,27,42,0.09);
+    border: 1px solid rgba(14,165,233,0.15);
+  }
+  .section-header {
+    padding: 1.2rem 1.75rem;
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+  }
+  .section-header .num {
+    font-family: 'Playfair Display', serif;
+    font-size: 2rem;
+    font-weight: 900;
+    color: rgba(255,255,255,0.25);
+    line-height: 1;
+    min-width: 1.8rem;
+  }
+  .section-header h2 {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.3rem;
+    font-weight: 700;
+    color: white;
+    line-height: 1.2;
+  }
+  .sa { background: linear-gradient(135deg, #0d2f5e, #1b4f8a); }
+  .sb { background: linear-gradient(135deg, #14352e, #1a7a6e); }
+  .sc { background: linear-gradient(135deg, #3b1a6b, #7c3aed); }
+  .sd { background: linear-gradient(135deg, #6b3a00, #c2770a); }
+  .se { background: linear-gradient(135deg, #5a0d0d, #b91c1c); }
+  .sf { background: linear-gradient(135deg, #0d3b3b, #0f766e); }
+  .sg { background: linear-gradient(135deg, #1a2600, #3a6000); }
+  .sh { background: linear-gradient(135deg, #3b0014, #9d174d); }
+
+  .section-body { padding: 1.75rem; background: white; }
+
+  .sub { margin-bottom: 1.6rem; }
+  .sub:last-child { margin-bottom: 0; }
+  .sub h3 {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.02rem;
+    color: var(--navy);
+    margin-bottom: 0.7rem;
+    padding-bottom: 0.35rem;
+    border-bottom: 2px solid var(--pale);
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+  }
+  .sub h4 {
+    font-size: 0.92rem;
+    font-weight: 700;
+    color: var(--blue);
+    margin: 0.8rem 0 0.4rem;
+    padding-left: 0.8rem;
+    border-left: 3px solid var(--cyan);
+  }
+
+  ul.pts { list-style: none; display: flex; flex-direction: column; gap: 0.42rem; }
+  ul.pts li {
+    padding-left: 1.4rem;
+    position: relative;
+    font-size: 0.94rem;
+    color: var(--text);
+  }
+  ul.pts li::before {
+    content: '★';
+    position: absolute;
+    left: 0;
+    color: var(--gold);
+    font-size: 0.63rem;
+    top: 0.4rem;
+  }
+  ul.pts li strong { color: var(--navy); }
+  ul.pts li em { color: var(--teal); font-style: normal; font-weight: 600; }
+
+  ul.sub-pts { list-style: none; display: flex; flex-direction: column; gap: 0.35rem; margin-top: 0.35rem; padding-left: 1rem; }
+  ul.sub-pts li {
+    padding-left: 1.2rem;
+    position: relative;
+    font-size: 0.89rem;
+    color: #334;
+  }
+  ul.sub-pts li::before { content: '▸'; position: absolute; left: 0; color: var(--cyan); font-size: 0.8rem; top: 0.18rem; }
+  ul.sub-pts li strong { color: var(--blue); }
+
+  .box { border-radius: 0.6rem; padding: 0.85rem 1.1rem; margin: 0.7rem 0; font-size: 0.9rem; }
+  .box-blue { background: #eff8ff; border-left: 3px solid var(--cyan); }
+  .box-gold { background: #fffbeb; border-left: 3px solid var(--gold); }
+  .box-teal { background: #f0fdfa; border-left: 3px solid var(--teal); }
+  .box-coral { background: #fff1f2; border-left: 3px solid var(--coral); }
+  .box-purple { background: var(--lavender); border-left: 3px solid var(--purple); }
+  .box-green { background: #f0fdf4; border-left: 3px solid var(--success); }
+  .box .label {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.67rem;
+    font-weight: 700;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    margin-bottom: 0.3rem;
+    opacity: 0.55;
+  }
+
+  .tbl-wrap { overflow-x: auto; margin: 0.7rem 0; border-radius: 0.6rem; border: 1px solid #e0f2fe; }
+  table { width: 100%; border-collapse: collapse; font-size: 0.87rem; }
+  th { background: var(--navy); color: white; padding: 0.58rem 0.9rem; text-align: left; font-weight: 600; font-size: 0.81rem; letter-spacing: 0.03em; }
+  td { padding: 0.52rem 0.9rem; border-bottom: 1px solid #e0f2fe; vertical-align: top; }
+  tr:last-child td { border-bottom: none; }
+  tr:nth-child(even) td { background: #f8fcff; }
+  tr:hover td { background: var(--pale); transition: 0.15s; }
+
+  .divider { height: 1px; background: linear-gradient(to right, transparent, #cce7f5, transparent); margin: 1.2rem 0; }
+
+  .tag {
+    display: inline-block;
+    font-size: 0.72rem;
+    font-weight: 700;
+    padding: 0.12rem 0.45rem;
+    border-radius: 0.3rem;
+    margin-right: 0.2rem;
+  }
+  .tag-blue { background: #dbeafe; color: #1d4ed8; }
+  .tag-green { background: #d1fae5; color: #065f46; }
+  .tag-red { background: #fee2e2; color: #991b1b; }
+  .tag-purple { background: #ede9fe; color: #6d28d9; }
+
+  .grid2 { display: grid; grid-template-columns: 1fr 1fr; gap: 0.75rem; margin: 0.6rem 0; }
+  @media (max-width: 600px) { .grid2 { grid-template-columns: 1fr; } }
+
+  .microcard {
+    background: #f8fcff;
+    border: 1px solid #bfdbf7;
+    border-radius: 0.6rem;
+    padding: 0.75rem 1rem;
+    font-size: 0.88rem;
+  }
+  .microcard .mc-title { font-weight: 700; color: var(--navy); font-size: 0.9rem; margin-bottom: 0.3rem; }
+  .microcard .mc-org { font-family: 'JetBrains Mono', monospace; font-size: 0.76rem; color: var(--teal); margin-bottom: 0.25rem; }
+
+  footer { text-align: center; padding: 2rem; color: var(--muted); font-size: 0.82rem; border-top: 1px solid var(--pale); }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="badge">📚 RINGKASAN UJIAN — BIOLOGI</div>
+  <h1>Bio<span>teknologi</span></h1>
+  <p>Definisi · Jenis · Mikroorganisme · Rekayasa Genetika · Dampak Lingkungan</p>
+</header>
+
+<nav>
+  <a href="#sA">A. Pengertian</a>
+  <a href="#sB">B. Konvensional vs Modern</a>
+  <a href="#sC">C. Mikroorganisme</a>
+  <a href="#sD">D. Kultur Jaringan</a>
+  <a href="#sE">E. Kloning</a>
+  <a href="#sF">F. Rekayasa Genetika</a>
+  <a href="#sG">G. Pemanfaatan RG</a>
+  <a href="#sH">H. Dampak Negatif</a>
+</nav>
+
+<main>
+
+<!-- ===== A. PENGERTIAN ===== -->
+<div class="section" id="sA">
+  <div class="section-header sa">
+    <div class="num">A</div>
+    <h2>Pengertian Bioteknologi</h2>
+  </div>
+  <div class="section-body">
+    <div class="box box-blue">
+      <div class="label">Definisi</div>
+      Bioteknologi = pemanfaatan <strong>makhluk hidup</strong> (organisme, sel, atau bagiannya) untuk menghasilkan produk atau jasa yang berguna bagi manusia, melalui proses tertentu.
+    </div>
+
+    <div class="sub">
+      <h3>🔵 1. Input</h3>
+      <ul class="pts">
+        <li><strong>Input</strong> = bahan mentah yang digunakan dalam proses bioteknologi</li>
+        <li>Contoh: <em>substrat (molase, singkong, kedelai)</em>, mikroorganisme (bakteri, jamur, yeast), gen target, sel telur hewan</li>
+        <li>Input yang tepat menentukan kualitas produk akhir</li>
+      </ul>
+    </div>
+
+    <div class="divider"></div>
+
+    <div class="sub">
+      <h3>⚙️ 2. Proses</h3>
+      <ul class="pts">
+        <li><strong>Proses</strong> = serangkaian langkah yang mengubah input menjadi produk menggunakan organisme/agen biologis</li>
+        <li>Meliputi: <em>fermentasi, kultur sel, rekombinasi DNA, kloning, fusi sel</em></li>
+        <li>Dapat berlangsung secara alami (fermentasi tradisional) maupun manipulasi canggih di laboratorium</li>
+      </ul>
+    </div>
+
+    <div class="divider"></div>
+
+    <div class="sub">
+      <h3>✅ 3. Output</h3>
+      <ul class="pts">
+        <li><strong>Output</strong> = produk/hasil akhir yang diperoleh dari proses bioteknologi</li>
+        <li>Contoh: <em>tempe, keju, insulin, antibiotik, vaksin, bioplastik, biogas, tanaman transgenik</em></li>
+        <li>Output dapat berupa benda (produk) atau jasa (bioremediasi, terapi gen)</li>
+      </ul>
+    </div>
+  </div>
+</div>
+
+<!-- ===== B. KONVENSIONAL vs MODERN ===== -->
+<div class="section" id="sB">
+  <div class="section-header sb">
+    <div class="num">B</div>
+    <h2>Bioteknologi Konvensional & Modern</h2>
+  </div>
+  <div class="section-body">
+    <div class="tbl-wrap">
+      <table>
+        <tr>
+          <th>Aspek</th>
+          <th>Konvensional</th>
+          <th>Modern</th>
+        </tr>
+        <tr>
+          <td><strong>Teknik</strong></td>
+          <td>Fermentasi alami, pemuliaan tradisional</td>
+          <td>Rekombinasi DNA, kloning, fusi sel, transgenik</td>
+        </tr>
+        <tr>
+          <td><strong>Skala</strong></td>
+          <td>Rumah tangga / industri kecil</td>
+          <td>Industri besar, laboratorium canggih</td>
+        </tr>
+        <tr>
+          <td><strong>Kontrol proses</strong></td>
+          <td>Sederhana, bergantung kondisi lingkungan</td>
+          <td>Presisi, terkontrol ketat (pH, suhu, sterilitas)</td>
+        </tr>
+        <tr>
+          <td><strong>Modifikasi gen</strong></td>
+          <td>❌ Tidak ada manipulasi genetik</td>
+          <td>✅ Manipulasi genetik langsung (DNA, kromosom)</td>
+        </tr>
+        <tr>
+          <td><strong>Biaya</strong></td>
+          <td>Murah, mudah diterapkan</td>
+          <td>Mahal, memerlukan alat & keahlian khusus</td>
+        </tr>
+        <tr>
+          <td><strong>Contoh produk</strong></td>
+          <td>Tempe, keju, tape, yogurt, kecap</td>
+          <td>Insulin rekombinan, vaksin DNA, tanaman transgenik</td>
+        </tr>
+        <tr>
+          <td><strong>Organisme</strong></td>
+          <td>Alami, tidak diubah secara genetik</td>
+          <td>Dapat berupa organisme transgenik / GMO</td>
+        </tr>
+      </table>
+    </div>
+    <div class="box box-gold">
+      <div class="label">⚡ Kunci Perbedaan</div>
+      Bioteknologi <strong>konvensional</strong> mengandalkan proses alami organisme tanpa mengubah susunan genetiknya. Bioteknologi <strong>modern</strong> melibatkan manipulasi langsung pada tingkat molekuler/genetik untuk menghasilkan sifat yang diinginkan secara presisi.
+    </div>
+  </div>
+</div>
+
+<!-- ===== C. MIKROORGANISME ===== -->
+<div class="section" id="sC">
+  <div class="section-header sc">
+    <div class="num">C</div>
+    <h2>Penggunaan Mikroorganisme dalam Bioteknologi</h2>
+  </div>
+  <div class="section-body">
+
+    <!-- C1 Makanan & Minuman -->
+    <div class="sub">
+      <h3>🍽️ 1. Mikroorganisme Penghasil Makanan & Minuman</h3>
+      <ul class="pts">
+        <li>Mikroorganisme membantu proses <strong>fermentasi</strong> yang mengubah bahan mentah menjadi produk pangan baru</li>
+      </ul>
+
+      <h4>🧀 Pembuatan Keju</h4>
+      <ul class="pts">
+        <li>Bahan dasar: <em>susu segar</em></li>
+        <li>Bakteri yang digunakan: <strong><em>Lactobacillus</em></strong> & <strong><em>Streptococcus</em></strong> → menghasilkan asam laktat</li>
+        <li>Proses: Susu dipanaskan → bakteri ditambahkan → asam laktat menggumpalkan protein susu (kasein) → gumpalan dipress & diperam</li>
+        <li>Asam laktat menurunkan pH susu sehingga protein mengendap membentuk <strong>dadih (curd)</strong></li>
+        <li>Berbagai jenis keju ditentukan oleh jenis bakteri dan lama pematangan</li>
+      </ul>
+
+      <h4>🫘 Pembuatan Tempe</h4>
+      <ul class="pts">
+        <li>Bahan dasar: <em>kedelai</em></li>
+        <li>Jamur yang digunakan: <strong><em>Rhizopus oligosporus</em></strong> (kapang)</li>
+        <li>Proses: Kedelai direbus → didinginkan → diinokulasi spora jamur → difermentasi 24–48 jam (suhu 30°C)</li>
+        <li>Hifa jamur mengikat kedelai menjadi massa padat → tempe terbentuk</li>
+        <li>Kandungan protein tempe <em>lebih mudah dicerna</em> karena jamur memecah protein kompleks kedelai</li>
+      </ul>
+    </div>
+
+    <div class="divider"></div>
+
+    <!-- C2 Protein -->
+    <div class="sub">
+      <h3>🥩 2. Mikroorganisme Penghasil Protein</h3>
+      <ul class="pts">
+        <li>Disebut <strong>Protein Sel Tunggal (PST)</strong> atau <em>Single Cell Protein (SCP)</em></li>
+        <li>Mikroorganisme dibiakkan dalam skala besar untuk diambil biomassanya sebagai sumber protein</li>
+        <li>Contoh: <em>Spirulina</em> (cyanobakteri), <em>Chlorella</em> (alga), <em>Saccharomyces cerevisiae</em> (ragi), <em>Fusarium</em> sp.</li>
+        <li>Keunggulan: Produksi cepat, tidak butuh lahan luas, kandungan protein tinggi (40–80%)</li>
+        <li>Pemanfaatan: suplemen pangan, pakan ternak, produk kesehatan</li>
+      </ul>
+    </div>
+
+    <div class="divider"></div>
+
+    <!-- C3 Zat Organik -->
+    <div class="sub">
+      <h3>🧪 3. Mikroorganisme Penghasil Zat Organik, Enzim & Vitamin</h3>
+
+      <h4>I. Asam Amino</h4>
+      <ul class="pts">
+        <li>Asam amino esensial diproduksi oleh bakteri tertentu melalui fermentasi</li>
+        <li>Contoh: <strong>Asam glutamat</strong> (penyedap rasa / MSG) diproduksi oleh <em>Corynebacterium glutamicum</em></li>
+        <li>Digunakan dalam industri pangan, farmasi, dan pakan ternak</li>
+      </ul>
+
+      <h4>II. Asam Cuka (Asam Asetat)</h4>
+      <ul class="pts">
+        <li>Dihasilkan oleh bakteri <strong><em>Acetobacter aceti</em></strong></li>
+        <li>Proses: Etanol (alkohol) + O₂ → Asam asetat (CH₃COOH) + H₂O</li>
+        <li>Digunakan sebagai bahan cuka makan, pengawet, dan pelarut industri</li>
+      </ul>
+
+      <h4>III. Asam Sitrat</h4>
+      <ul class="pts">
+        <li>Diproduksi oleh jamur <strong><em>Aspergillus niger</em></strong> dari substrat gula (molase/sukrosa)</li>
+        <li>Digunakan sebagai pengawet alami, pemberi rasa asam dalam minuman dan makanan</li>
+      </ul>
+
+      <h4>IV. Enzim</h4>
+      <ul class="pts">
+        <li>Banyak enzim industri diproduksi oleh mikroorganisme</li>
+        <li><em>Amilase</em> → dari <em>Aspergillus</em> → digunakan dalam industri roti & sirup</li>
+        <li><em>Protease</em> → dari <em>Bacillus</em> → digunakan dalam detergen & pengolahan kulit</li>
+        <li><em>Lipase</em> → dari jamur → digunakan dalam industri susu & oleokimia</li>
+        <li><em>Laktase</em> → memecah laktosa → untuk produk susu rendah laktosa</li>
+      </ul>
+
+      <h4>V. Vitamin</h4>
+      <ul class="pts">
+        <li><strong>Vitamin B₂ (Riboflavin)</strong>: diproduksi oleh <em>Ashbya gossypii</em> (jamur) dan <em>Bacillus subtilis</em></li>
+        <li><strong>Vitamin B₁₂</strong>: diproduksi oleh <em>Propionibacterium</em> & <em>Pseudomonas</em></li>
+        <li><strong>Vitamin C</strong>: diproduksi dari glukosa oleh <em>Gluconobacter oxydans</em></li>
+        <li>Digunakan sebagai suplemen kesehatan, fortifikasi pangan, dan bahan farmasi</li>
+      </ul>
+    </div>
+
+    <div class="divider"></div>
+
+    <!-- C4 Obat -->
+    <div class="sub">
+      <h3>💊 4. Mikroorganisme Penghasil Obat</h3>
+
+      <h4>I. Antibiotik</h4>
+      <ul class="pts">
+        <li>Zat kimia yang diproduksi mikroorganisme untuk <strong>membunuh atau menghambat</strong> pertumbuhan bakteri lain</li>
+        <li><strong>Penisilin</strong>: dari jamur <em>Penicillium notatum</em> — antibiotik pertama yang ditemukan (Alexander Fleming, 1928)</li>
+        <li><strong>Streptomisin</strong>: dari bakteri <em>Streptomyces griseus</em> — untuk TBC</li>
+        <li><strong>Tetrasiklin, Eritromisin</strong>: dari berbagai spesies <em>Streptomyces</em></li>
+      </ul>
+
+      <h4>II. Vaksin</h4>
+      <ul class="pts">
+        <li>Vaksin = antigen yang dilemahkan/dimatikan untuk merangsang sistem imun membentuk antibodi</li>
+        <li>Bioteknologi memungkinkan produksi vaksin menggunakan sel ragi atau bakteri yang membawa gen antigen</li>
+        <li>Contoh: <em>vaksin hepatitis B</em> diproduksi dengan ragi <em>Saccharomyces cerevisiae</em> yang membawa gen permukaan virus HBV</li>
+        <li>Lebih aman dibanding vaksin konvensional (tidak menggunakan virus utuh)</li>
+      </ul>
+
+      <h4>III. Interferon</h4>
+      <ul class="pts">
+        <li>Protein yang dihasilkan sel tubuh saat terinfeksi virus → bersifat antivirus</li>
+        <li>Diproduksi secara massal dengan rekayasa genetika: gen interferon manusia disisipkan ke bakteri <em>E. coli</em></li>
+        <li>Digunakan untuk pengobatan: hepatitis C, kanker tertentu, dan infeksi virus</li>
+      </ul>
+    </div>
+
+    <div class="divider"></div>
+
+    <!-- C5 Energi -->
+    <div class="sub">
+      <h3>⚡ 5. Mikroorganisme Penghasil Energi</h3>
+
+      <h4>I. Bahan Bakar Alkohol (Bioetanol)</h4>
+      <ul class="pts">
+        <li>Ragi <strong><em>Saccharomyces cerevisiae</em></strong> memfermentasi gula (dari tebu, jagung, singkong) → <em>etanol + CO₂</em></li>
+        <li>Etanol digunakan sebagai bahan bakar kendaraan (bensin campuran) dan bahan kimia industri</li>
+      </ul>
+
+      <h4>II. Gas Metana (Biogas)</h4>
+      <ul class="pts">
+        <li>Bakteri metanogen (<em>Methanobacterium</em>) mengurai limbah organik (kotoran ternak) secara <em>anaerobik</em> → menghasilkan CH₄</li>
+        <li>Gas metana digunakan sebagai bahan bakar memasak dan listrik di pedesaan</li>
+        <li>Sisa pengolahan (digestat) dapat dijadikan pupuk organik</li>
+      </ul>
+
+      <h4>III. Gas Hidrogen</h4>
+      <ul class="pts">
+        <li>Beberapa bakteri (<em>Clostridium</em>) dan alga hijau (<em>Chlamydomonas</em>) dapat menghasilkan gas H₂ dari air atau bahan organik</li>
+        <li>Hidrogen dianggap bahan bakar masa depan yang bersih (hanya menghasilkan air saat dibakar)</li>
+      </ul>
+    </div>
+
+    <div class="divider"></div>
+
+    <!-- C6 Pembasmi Hama -->
+    <div class="sub">
+      <h3>🐛 6. Mikroorganisme Pembasmi Hama (Biopestisida)</h3>
+      <ul class="pts">
+        <li>Menggunakan mikroorganisme sebagai pestisida biologis — lebih aman daripada pestisida kimia sintetik</li>
+        <li><strong><em>Bacillus thuringiensis</em> (Bt)</strong> → menghasilkan protein toksin yang mematikan larva serangga hama (ulat, nyamuk) tetapi aman bagi manusia & hewan</li>
+        <li><em>Beauveria bassiana</em> (jamur) → parasit pada berbagai serangga hama</li>
+        <li><em>Trichoderma harzianum</em> (jamur) → membasmi jamur patogen tanah</li>
+        <li>Keunggulan: <em>biodegradable</em>, tidak mencemari lingkungan, tidak merusak organisme non-target</li>
+      </ul>
+    </div>
+
+    <div class="divider"></div>
+
+    <!-- C7 Peternakan -->
+    <div class="sub">
+      <h3>🐄 7. Pemanfaatan dalam Bidang Peternakan</h3>
+      <ul class="pts">
+        <li><strong>Hormon pertumbuhan</strong> rekombinan (BST — Bovine Somatotropin) → meningkatkan produksi susu sapi</li>
+        <li><strong>Pakan ternak fermentasi</strong>: jerami difermentasi mikroba → lebih bergizi & mudah dicerna ternak</li>
+        <li><strong>Probiotik ternak</strong>: bakteri baik (<em>Lactobacillus</em>) ditambahkan ke pakan → meningkatkan kesehatan pencernaan & pertumbuhan</li>
+        <li><strong>Vaksin hewan</strong>: diproduksi dengan bioteknologi untuk mencegah penyakit ternak (PMK, Brucellosis, AI)</li>
+        <li><strong>Inseminasi buatan + embrio transfer</strong>: perbanyakan hewan unggul tanpa perkawinan langsung</li>
+      </ul>
+    </div>
+
+    <div class="divider"></div>
+
+    <!-- C8 Bioremediasi -->
+    <div class="sub">
+      <h3>♻️ 8. Mikroorganisme Pengolahan Limbah (Bioremediasi)</h3>
+      <ul class="pts">
+        <li><strong>Bioremediasi</strong> = penggunaan mikroorganisme untuk memecah / menetralisir polutan dari lingkungan tercemar</li>
+      </ul>
+
+      <h4>I. Pengolahan Limbah Organik</h4>
+      <ul class="pts">
+        <li>Bakteri aerob mengurai bahan organik (sisa makanan, limbah rumah tangga) → CO₂ + H₂O + biomassa bakteri</li>
+        <li>Diterapkan di instalasi pengolahan air limbah (IPAL) dan composting</li>
+      </ul>
+
+      <h4>II. Sistem Lumpur Aktif</h4>
+      <ul class="pts">
+        <li>Limbah cair dialirkan ke tangki aerasi berisi campuran bakteri aktif (lumpur aktif)</li>
+        <li>Bakteri mengurai bahan organik terlarut → partikel mengendap (lumpur) → air bersih di atas</li>
+        <li>Efisien untuk limbah industri pangan dan domestik</li>
+      </ul>
+
+      <h4>III. Pengolahan Limbah dengan Biofilm</h4>
+      <ul class="pts">
+        <li>Bakteri membentuk lapisan tipis (<em>biofilm</em>) di permukaan media (batu, plastik, kerikil)</li>
+        <li>Biofilm mengurai polutan saat limbah dialirkan melewatinya</li>
+        <li>Digunakan pada sistem <em>trickling filter</em> di IPAL</li>
+      </ul>
+
+      <h4>IV. Penguraian Lumpur Anaerobik</h4>
+      <ul class="pts">
+        <li>Sisa lumpur dari pengolahan limbah diurai oleh bakteri anaerobik (tanpa oksigen) di tangki tertutup (digester)</li>
+        <li>Menghasilkan <strong>biogas (metana)</strong> sebagai produk sampingan yang bernilai energi</li>
+        <li>Lumpur yang sudah terurai menjadi <em>digestat</em> (pupuk organik)</li>
+      </ul>
+
+      <h4>V. Mikroorganisme Pembersih Limbah Minyak</h4>
+      <ul class="pts">
+        <li>Bakteri <strong><em>Pseudomonas putida</em></strong> dan <em>Alcanivorax borkumensis</em> memiliki kemampuan mendegradasi hidrokarbon minyak bumi</li>
+        <li>Digunakan untuk membersihkan <em>tumpahan minyak</em> di laut dan tanah</li>
+        <li>Proses disebut <em>biostimulasi</em> (memacu pertumbuhan bakteri pemakan minyak) atau <em>bioaugmentasi</em> (menambahkan bakteri dari luar)</li>
+      </ul>
+    </div>
+
+    <div class="divider"></div>
+
+    <!-- C9 Bioplastik -->
+    <div class="sub">
+      <h3>🌿 9. Bioplastik</h3>
+      <ul class="pts">
+        <li><strong>Bioplastik</strong> = plastik yang dibuat dari bahan biologis (bukan minyak bumi) dan/atau dapat terurai secara biologis</li>
+        <li>Bakteri <strong><em>Ralstonia eutropha</em></strong> menghasilkan polimer <em>PHB (Polyhydroxybutyrate)</em> yang dapat membentuk plastik biodegradable</li>
+        <li>Bahan baku: <em>pati jagung, singkong, tebu, limbah pertanian</em></li>
+        <li>Keunggulan: <em>terurai secara alami</em> oleh mikroba tanah dalam beberapa bulan (plastik biasa ratusan tahun)</li>
+        <li>Tantangan: biaya produksi masih lebih tinggi dari plastik konvensional</li>
+      </ul>
+    </div>
+
+    <div class="divider"></div>
+
+    <!-- C10 Pertambangan -->
+    <div class="sub">
+      <h3>⛏️ 10. Pemanfaatan Mikroorganisme dalam Pertambangan (Bioleaching)</h3>
+      <ul class="pts">
+        <li><strong>Bioleaching</strong> = penggunaan bakteri untuk mengekstrak logam dari bijih mineral berkadar rendah</li>
+        <li>Bakteri <strong><em>Acidithiobacillus ferrooxidans</em></strong> mengoksidasi mineral besi & belerang → melarutkan logam (tembaga, emas, uranium) dari batuan</li>
+        <li>Proses: Bakteri menghasilkan asam sulfat → melarutkan logam dari bijih → logam dipanen dari larutan</li>
+        <li>Keunggulan: <em>lebih ramah lingkungan</em> dibanding peleburan kimia yang menghasilkan gas beracun (SO₂)</li>
+        <li>Digunakan untuk pertambangan tembaga, emas, dan nikel kadar rendah yang tidak ekonomis jika diolah cara konvensional</li>
+      </ul>
+    </div>
+
+  </div>
+</div>
+
+<!-- ===== D. KULTUR JARINGAN ===== -->
+<div class="section" id="sD">
+  <div class="section-header sd">
+    <div class="num">D</div>
+    <h2>Kultur Jaringan pada Tumbuhan</h2>
+  </div>
+  <div class="section-body">
+    <div class="box box-teal">
+      <div class="label">Definisi</div>
+      Teknik menumbuhkan <strong>sel / jaringan / organ tumbuhan</strong> di luar tubuhnya (in vitro) pada media nutrisi khusus yang steril, berdasarkan sifat <em>totipotensi</em> sel (setiap sel memiliki potensi menjadi individu lengkap).
+    </div>
+
+    <div class="sub">
+      <h3>📋 Tahapan Kultur Jaringan</h3>
+      <ul class="pts">
+        <li><strong>Eksplan</strong>: pengambilan jaringan dari tumbuhan induk (daun muda, ujung akar, meristem)</li>
+        <li><strong>Sterilisasi</strong>: eksplan didesinfeksi untuk menghilangkan kontaminan</li>
+        <li><strong>Inisiasi</strong>: eksplan ditanam di media bernutrisi (agar + hormon auksin & sitokinin)</li>
+        <li><strong>Pembentukan kalus</strong>: sel-sel berproliferasi membentuk massa sel tidak terdiferensiasi (kalus)</li>
+        <li><strong>Diferensiasi</strong>: kalus berkembang membentuk tunas dan akar → planlet (tanaman mini)</li>
+        <li><strong>Aklimatisasi</strong>: planlet dipindahkan ke tanah secara bertahap</li>
+      </ul>
+    </div>
+
+    <div class="divider"></div>
+
+    <div class="sub">
+      <h3>⚖️ Keunggulan & Kekurangan Kultur Jaringan</h3>
+      <div class="grid2">
+        <div class="box box-green" style="margin:0;">
+          <div class="label">✅ Keunggulan</div>
+          <ul class="sub-pts" style="margin-top:0.4rem;">
+            <li>Menghasilkan tanaman dalam jumlah <strong>sangat banyak</strong> dalam waktu singkat</li>
+            <li>Sifat tanaman <em>identik</em> dengan induk (seragam)</li>
+            <li>Tidak bergantung musim, bisa dilakukan sepanjang tahun</li>
+            <li>Bebas penyakit (kondisi steril)</li>
+            <li>Cocok untuk perbanyakan tanaman langka & sulit diperbanyak secara konvensional</li>
+            <li>Memerlukan lahan yang kecil (di laboratorium)</li>
+          </ul>
+        </div>
+        <div class="box box-coral" style="margin:0;">
+          <div class="label">❌ Kekurangan</div>
+          <ul class="sub-pts" style="margin-top:0.4rem;">
+            <li>Biaya awal <strong>sangat mahal</strong> (laboratorium, media, alat steril)</li>
+            <li>Membutuhkan tenaga ahli terlatih</li>
+            <li>Rentan kontaminasi jamur/bakteri jika tidak steril sempurna</li>
+            <li>Aklimatisasi (penyesuaian ke tanah) membutuhkan perhatian ekstra</li>
+            <li>Tidak cocok untuk semua jenis tanaman</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ===== E. KLONING ===== -->
+<div class="section" id="sE">
+  <div class="section-header se">
+    <div class="num">E</div>
+    <h2>Kloning pada Hewan</h2>
+  </div>
+  <div class="section-body">
+    <div class="box box-blue">
+      <div class="label">Definisi</div>
+      Kloning = proses menghasilkan individu baru yang <strong>identik secara genetik</strong> dengan individu asalnya, tanpa melalui perkawinan (reproduksi aseksual buatan).
+    </div>
+
+    <div class="sub">
+      <h3>🐑 1. Kloning Embrio</h3>
+      <ul class="pts">
+        <li>Embrio yang sudah terbentuk (hasil fertilisasi) dipisah-pisahkan sel-selnya pada fase awal pembelahan</li>
+        <li>Setiap sel yang dipisahkan masih bersifat <em>totipoten</em> → dapat berkembang menjadi individu utuh</li>
+        <li>Setiap sel-embrio yang dipisah ditanam ke rahim hewan betina <em>surrogate</em> (induk pengganti)</li>
+        <li>Menghasilkan individu kembar identik dalam jumlah banyak</li>
+        <li>Contoh penerapan: perbanyakan ternak unggul (sapi perah, sapi pedaging) di peternakan</li>
+        <li>Keunggulan: mempertahankan sifat genetik unggul dari dua induk</li>
+      </ul>
+    </div>
+
+    <div class="divider"></div>
+
+    <div class="sub">
+      <h3>🧬 2. Kloning Transfer Inti (Nuclear Transfer / Somatic Cell Nuclear Transfer)</h3>
+      <ul class="pts">
+        <li>Inti sel somatic (sel tubuh biasa, bukan sel kelamin) dari hewan donor diambil</li>
+        <li>Sel telur betina dikosongkan intinya (<em>enukleasi</em>)</li>
+        <li>Inti sel somatik dimasukkan ke sel telur tanpa inti → digabungkan dengan arus listrik</li>
+        <li>Sel telur berkembang seperti embrio → ditanam ke rahim induk pengganti</li>
+        <li>Contoh paling terkenal: <strong>Domba Dolly (1996)</strong> — kloning mamalia pertama yang berhasil</li>
+        <li>Individu hasil kloning <em>identik secara genetik</em> dengan donor inti sel (bukan donor sel telur)</li>
+      </ul>
+      <div class="box box-gold">
+        <div class="label">🔑 Perbedaan Kloning Embrio vs Transfer Inti</div>
+        <strong>Kloning embrio</strong>: memerlukan fertilisasi dulu (ada campuran gen 2 induk) → hasil = kembar identik dari 2 induk.<br>
+        <strong>Transfer inti</strong>: hanya butuh 1 sel somatik donor → hasil = salinan genetik persis dari 1 individu.
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ===== F. REKAYASA GENETIKA ===== -->
+<div class="section" id="sF">
+  <div class="section-header sf">
+    <div class="num">F</div>
+    <h2>Rekayasa Genetika</h2>
+  </div>
+  <div class="section-body">
+    <div class="box box-blue">
+      <div class="label">Definisi</div>
+      Rekayasa genetika = manipulasi langsung pada <strong>materi genetik (DNA)</strong> suatu organisme untuk menghasilkan sifat yang diinginkan, melalui teknik fusi sel dan/atau rekombinasi DNA.
+    </div>
+
+    <!-- F1 Fusi Sel -->
+    <div class="sub">
+      <h3>🔬 1. Fusi Sel (Hibridoma)</h3>
+      <ul class="pts">
+        <li>Fusi sel = penggabungan dua sel yang berbeda menjadi <strong>satu sel hibrid</strong> yang memiliki sifat kedua sel asalnya</li>
+        <li>Teknik hibridoma = fusi sel <em>limfosit B</em> (penghasil antibodi) + sel <em>mieloma</em> (sel kanker yang immortal)</li>
+        <li>Hasil: sel hibridoma yang dapat menghasilkan antibodi <em>spesifik</em> secara terus-menerus tak terbatas</li>
+      </ul>
+
+      <h4>I. Pemanfaatan Hibridoma dalam Pembuatan Antibodi Monoklonal</h4>
+      <ul class="pts">
+        <li><strong>Antibodi monoklonal</strong> = antibodi yang dihasilkan satu klon sel dan hanya mengenali <em>satu antigen spesifik</em></li>
+        <li>Digunakan untuk: diagnosis penyakit (tes kehamilan, HIV, kanker), terapi kanker (imunoterapi), dan penelitian biomedis</li>
+        <li>Proses: Tikus disuntik antigen → limfosit B terbentuk → difusikan dengan sel mieloma → hibridoma → seleksi → produksi antibodi monoklonal massal</li>
+      </ul>
+
+      <h4>II. Pemanfaatan Hibridoma dalam Pemetaan Kromosom</h4>
+      <ul class="pts">
+        <li>Sel manusia dan sel tikus difusikan → sel hibrid terbentuk</li>
+        <li>Kromosom manusia secara bertahap hilang dari sel hibrid → dapat dipantau gen mana yang ikut hilang</li>
+        <li>Memungkinkan identifikasi lokasi gen tertentu pada kromosom manusia</li>
+      </ul>
+
+      <h4>III. Hibridoma Memungkinkan Terbentuknya Spesies Baru</h4>
+      <ul class="pts">
+        <li>Fusi sel dari <em>dua spesies berbeda</em> menghasilkan sel hibrid dengan gabungan kromosom kedua spesies</li>
+        <li>Dalam tumbuhan: hibridisasi sel protoplasma (dinding sel dilucuti) dari dua spesies berbeda → individu hibrid dengan sifat baru</li>
+        <li>Contoh: <em>pomato</em> = hibrid tomat + kentang (masih tahap eksperimental)</li>
+        <li>Membuka peluang menciptakan organisme dengan kombinasi sifat terbaik dari dua spesies</li>
+      </ul>
+    </div>
+
+    <div class="divider"></div>
+
+    <!-- F2 Rekombinasi DNA -->
+    <div class="sub">
+      <h3>🧬 2. Rekombinasi DNA (DNA Rekombinan)</h3>
+      <ul class="pts">
+        <li>Teknologi memindahkan gen dari satu organisme ke organisme lain dengan menggunakan <em>enzim & vektor</em> sebagai alat</li>
+      </ul>
+
+      <h4>I. Metode Memperoleh Gen</h4>
+      <ul class="pts">
+        <li><strong>Isolasi gen langsung</strong>: memotong DNA genomik menggunakan enzim restriksi</li>
+        <li><strong>Sintesis gen artifisial</strong>: jika urutan asam amino protein sudah diketahui, gen dapat disintesis langsung di laboratorium</li>
+        <li><strong>cDNA (complementary DNA)</strong>: dibuat dari mRNA menggunakan enzim reverse transkriptase → hanya mengandung bagian gen yang aktif diekspresikan (tanpa intron)</li>
+      </ul>
+
+      <h4>II. Enzim Pemotong dan Penyambung DNA</h4>
+      <ul class="pts">
+        <li><strong>Enzim Restriksi (Restriction Endonuclease)</strong>: memotong DNA pada urutan basa tertentu (palindromic sequence) → menghasilkan <em>sticky ends</em> (ujung lengket)</li>
+        <li>Contoh: <em>EcoRI</em> memotong di urutan GAATTC</li>
+        <li><strong>DNA Ligase</strong>: menyambung / merekatkan kembali dua fragmen DNA → membentuk DNA rekombinan</li>
+      </ul>
+
+      <h4>III. Sel Wadah (Host Cell)</h4>
+      <ul class="pts">
+        <li>Sel yang menerima dan mengekspresikan gen asing yang disisipkan</li>
+        <li><em>Bakteri</em> paling sering digunakan: <strong><em>Escherichia coli</em></strong> — berkembang biak cepat, mudah dimanipulasi</li>
+        <li>Sel lain yang digunakan: sel ragi (<em>Saccharomyces</em>), sel mamalia (untuk protein kompleks), sel tanaman</li>
+      </ul>
+
+      <h4>IV. Vektor Pembawa Gen Sisipan</h4>
+      <ul class="pts">
+        <li><strong>Vektor</strong> = wahana yang membawa gen asing masuk ke sel host</li>
+        <li><strong>Plasmid</strong>: DNA melingkar kecil dari bakteri — paling umum digunakan; dapat mengandung gen penanda resistensi antibiotik</li>
+        <li><strong>Bakteriofag</strong>: virus yang menginfeksi bakteri → membawa gen sisipan masuk ke bakteri host</li>
+        <li><strong>Kosmid & vektor artifisial (YAC, BAC)</strong>: untuk gen yang sangat panjang</li>
+        <li><em>Agrobacterium tumefaciens</em>: vektor alami untuk memasukkan gen ke tumbuhan (menggunakan plasmid Ti)</li>
+      </ul>
+    </div>
+
+  </div>
+</div>
+
+<!-- ===== G. PEMANFAATAN RG ===== -->
+<div class="section" id="sG">
+  <div class="section-header sg">
+    <div class="num">G</div>
+    <h2>Pemanfaatan Rekayasa Genetika</h2>
+  </div>
+  <div class="section-body">
+
+    <div class="sub">
+      <h3>💉 1. Terapi Gen</h3>
+      <ul class="pts">
+        <li><strong>Terapi gen</strong> = teknik memperbaiki penyakit genetik dengan memasukkan / mengganti gen yang rusak/cacat pada sel pasien</li>
+        <li>Vektor (virus yang dilemahkan) membawa gen sehat ke dalam sel target pasien</li>
+        <li>Contoh penyakit target: <em>hemofilia, cystic fibrosis, severe combined immunodeficiency (SCID)</em></li>
+        <li>Terbagi dua: <em>somatic gene therapy</em> (mengubah sel tubuh — tidak diwariskan) dan <em>germline gene therapy</em> (mengubah sel kelamin — diwariskan; masih kontroversial)</li>
+      </ul>
+    </div>
+
+    <div class="divider"></div>
+
+    <div class="sub">
+      <h3>🛡️ 2. Pembuatan Vaksin Baru</h3>
+      <ul class="pts">
+        <li>Gen yang mengkode protein permukaan patogen (antigen) disisipkan ke sel ragi/bakteri → diproduksi massal</li>
+        <li>Vaksin subunit: hanya berisi bagian protein antigen (bukan virus utuh) → lebih aman</li>
+        <li>Contoh: <strong>Vaksin Hepatitis B</strong> (gen HBsAg di ragi), <strong>Vaksin HPV</strong></li>
+        <li>Teknologi terbaru: <strong>vaksin mRNA</strong> (mis. vaksin COVID-19 Pfizer/Moderna) — mRNA yang membawa instruksi pembuatan protein antigen dimasukkan ke tubuh</li>
+      </ul>
+    </div>
+
+    <div class="divider"></div>
+
+    <div class="sub">
+      <h3>🌾 3. Pembentukan Organisme Transgenik (Tumbuhan)</h3>
+      <ul class="pts">
+        <li><strong>Organisme transgenik</strong> = organisme yang DNA-nya telah disisipi gen dari spesies lain</li>
+        <li><strong>Tanaman Bt</strong>: gen toksin dari <em>Bacillus thuringiensis</em> disisipkan ke tanaman jagung/kapas → tanaman menghasilkan protein yang membunuh hama serangga secara alami</li>
+        <li><strong>Golden Rice</strong>: padi yang mengandung gen penghasil beta-karoten (provitamin A) → mengatasi kekurangan vitamin A</li>
+        <li><strong>Tanaman tahan herbisida</strong> (RoundUp Ready): gen resistensi herbisida disisipkan → petani dapat mengaplikasikan herbisida tanpa merusak tanaman budidaya</li>
+        <li><strong>Tanaman tahan kekeringan/salinitas</strong>: gen dari tumbuhan yang toleran kondisi ekstrem disisipkan ke tanaman pangan</li>
+      </ul>
+    </div>
+
+    <div class="divider"></div>
+
+    <div class="sub">
+      <h3>🐭 4. Hewan Transgenik</h3>
+      <ul class="pts">
+        <li>Gen asing disisipkan ke dalam embrio hewan pada tahap sangat awal → hewan yang lahir membawa gen baru di seluruh selnya</li>
+        <li><strong>Domba/sapi penghasil protein obat</strong>: gen untuk protein tertentu (misal: faktor VIII untuk hemofilia) disisipkan → protein diproduksi dalam susu hewan</li>
+        <li><strong>Tikus knockout/transgenik</strong>: model penyakit manusia di laboratorium → untuk menguji obat-obatan</li>
+        <li><strong>Babi transgenik</strong>: organ babi dimodifikasi agar lebih kompatibel dengan tubuh manusia (<em>xenotransplantasi</em>)</li>
+        <li><strong>Ikan lele/salmon transgenik</strong>: gen hormon pertumbuhan disisipkan → tumbuh lebih cepat dan besar</li>
+      </ul>
+    </div>
+
+  </div>
+</div>
+
+<!-- ===== H. DAMPAK NEGATIF ===== -->
+<div class="section" id="sH">
+  <div class="section-header sh">
+    <div class="num">H</div>
+    <h2>Dampak Negatif Bioteknologi terhadap Ekosistem & Lingkungan</h2>
+  </div>
+  <div class="section-body">
+
+    <div class="sub">
+      <h3>🌍 Dampak terhadap Ekosistem</h3>
+      <ul class="pts">
+        <li><strong>Berkurangnya keanekaragaman hayati (biodiversitas)</strong>: tanaman transgenik unggul mendominasi lahan → varietas lokal tergeser & punah</li>
+        <li><strong>Pencemaran gen (gene pollution)</strong>: gen transgenik menyebar ke tanaman liar sekitarnya melalui penyerbukan → <em>superweeds</em> (gulma resisten herbisida)</li>
+        <li><strong>Resistensi hama</strong>: hama terus terpapar tanaman Bt → hama berkembang menjadi resisten terhadap toksin Bt</li>
+        <li><strong>Gangguan rantai makanan</strong>: organisme GMO yang tidak ditemukan secara alami dapat mengubah keseimbangan ekosistem yang sudah ada</li>
+        <li><strong>Invasi spesies baru</strong>: organisme transgenik yang lepas ke alam dapat menjadi spesies invasif & mendesak spesies asli</li>
+      </ul>
+    </div>
+
+    <div class="divider"></div>
+
+    <div class="sub">
+      <h3>⚗️ Dampak terhadap Lingkungan</h3>
+      <ul class="pts">
+        <li><strong>Limbah fermentasi industri</strong>: proses produksi skala besar menghasilkan limbah organik & kimia yang dapat mencemari air tanah dan sungai</li>
+        <li><strong>Penggunaan antibiotik berlebihan</strong> (dari peternakan bioteknologi) → resistensi antibiotik bakteri patogen → superbug yang sulit diobati</li>
+        <li><strong>Risiko organisme transgenik di lingkungan</strong>: efek jangka panjang belum sepenuhnya dipahami</li>
+        <li><strong>Bioweapon (senjata biologi)</strong>: teknologi rekayasa genetika dapat disalahgunakan untuk menciptakan patogen yang lebih ganas dan mematikan</li>
+      </ul>
+    </div>
+
+    <div class="divider"></div>
+
+    <div class="sub">
+      <h3>⚖️ Dampak Etika & Sosial</h3>
+      <ul class="pts">
+        <li><strong>Kekhawatiran keamanan pangan GMO</strong>: belum ada konsensus ilmiah global tentang keamanan jangka panjang</li>
+        <li><strong>Monopoli industri benih</strong>: perusahaan besar menguasai paten benih transgenik → petani kecil bergantung & dirugikan secara ekonomi</li>
+        <li><strong>Kloning manusia</strong>: menimbulkan perdebatan etika, agama, dan hukum yang belum terselesaikan</li>
+        <li><strong>Terapi gen germline</strong>: modifikasi yang diwariskan ke keturunan dianggap melanggar prinsip etika biomedis</li>
+      </ul>
+    </div>
+
+    <div class="box box-coral">
+      <div class="label">⚡ Poin Ringkas Dampak Negatif</div>
+      <strong>Ekosistem</strong>: gene pollution, superweed, resistensi hama, gangguan biodiversitas<br>
+      <strong>Lingkungan</strong>: limbah industri, resistensi antibiotik (superbug), potensi bioweapon<br>
+      <strong>Sosial-Etika</strong>: monopoli benih, keamanan pangan GMO, kontroversi kloning & germline therapy
+    </div>
+
+  </div>
+</div>
+
+<!-- TIPS UJIAN -->
+<div class="section" style="border-color:var(--gold);">
+  <div class="section-header" style="background: linear-gradient(135deg, #3d2a00, #c47a0a);">
+    <div class="num">💡</div>
+    <h2>Poin Paling Sering Keluar di Ujian</h2>
+  </div>
+  <div class="section-body">
+    <ul class="pts">
+      <li>Beda konvensional vs modern: <strong>konvensional = tidak manipulasi gen</strong>, modern = manipulasi genetik langsung</li>
+      <li>Fermentasi tempe → <strong><em>Rhizopus oligosporus</em></strong>; keju → <strong><em>Lactobacillus</em></strong></li>
+      <li>Antibiotik pertama = <strong>Penisilin</strong> dari <em>Penicillium notatum</em></li>
+      <li>Kloning Domba Dolly = teknik <strong>transfer inti sel somatik</strong> (bukan kloning embrio)</li>
+      <li>Antibodi monoklonal dibuat dari <strong>fusi sel limfosit B + sel mieloma</strong> → hibridoma</li>
+      <li>Enzim pemotong DNA = <strong>enzim restriksi</strong>; penyambung = <strong>DNA ligase</strong></li>
+      <li>Vektor paling umum di rekombinasi DNA = <strong>plasmid</strong> dari bakteri</li>
+      <li>cDNA dibuat dari <strong>mRNA</strong> menggunakan enzim reverse transkriptase (tanpa intron)</li>
+      <li>Dampak negatif utama: <strong>gene pollution</strong>, <strong>superweed</strong>, <strong>resistensi antibiotik</strong>, berkurangnya biodiversitas</li>
+      <li>Bioremediasi limbah minyak → <strong><em>Pseudomonas putida</em></strong></li>
+      <li>Bioleaching (pertambangan) → <strong><em>Acidithiobacillus ferrooxidans</em></strong></li>
+      <li>Kultur jaringan berdasarkan sifat <strong>totipotensi</strong> sel tumbuhan</li>
+    </ul>
+  </div>
+</div>
+
+</main>
+
+<footer>
+  Ringkasan Biologi Bioteknologi · Dibuat untuk persiapan ujian · Semua materi berdasarkan kurikulum standar
+</footer>
+
+</body>
+</html>
